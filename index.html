@@ -333,6 +333,48 @@ footer .bot{border-top:1px solid rgba(255,255,255,.12);margin-top:44px;padding-t
 .attract::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.35)}
 .attract div{position:relative;z-index:1}
 @media(prefers-reduced-motion:reduce){.slide.on img,.attract img,.ticker span{animation:none}html{scroll-behavior:auto}.slide{transition:none}}
+
+/* racconto Percorsi di pietre */
+.shero{height:clamp(420px,70svh,700px)}
+.shero .crumb a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5)}
+.sinfo{padding:44px 0 50px;background:var(--paper)}
+.sinfo .tdstats{max-width:760px;margin:22px auto}
+.story{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:var(--bg);position:relative}
+.smap{position:sticky;top:0;height:100svh;overflow:hidden;background:#8fc46d}
+.smapin{position:absolute;inset:0}
+.smapin svg{width:100%;height:100%;display:block}
+.sload{position:absolute;inset:0;display:grid;place-items:center;color:#24402c;font-size:14px;letter-spacing:.14em;text-transform:uppercase}
+.smap::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 120px rgba(20,40,30,.35)}
+.pdot{fill:#fff;stroke:#2b3d36}.pdot.on{fill:var(--vis);stroke:#fff}
+.plab{font-family:Jost,sans-serif;font-weight:500;fill:#1d2a25;paint-order:stroke;stroke:#fff;letter-spacing:.04em}
+.hdot{fill:#fff;stroke:var(--vis)}
+.hpulse{fill:var(--vis);opacity:.35;transform-box:fill-box;transform-origin:center;animation:hp 1.8s ease-out infinite}
+@keyframes hp{0%{transform:scale(.4);opacity:.6}100%{transform:scale(1.6);opacity:0}}
+.shud{position:absolute;left:24px;right:24px;bottom:22px;z-index:2;background:rgba(18,32,30,.82);backdrop-filter:blur(6px);color:#fff;padding:14px 18px;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.sbar{height:3px;background:rgba(255,255,255,.2);margin:10px 0}.sbar i{display:block;height:100%;width:0;background:var(--vis)}
+.sdots{display:flex;gap:8px}.sdots button{flex:1;height:8px;border:0;padding:0;cursor:pointer;background:rgba(255,255,255,.25)}.sdots button.on{background:var(--vis)}.sdots button[aria-current=true]{outline:2px solid #fff;outline-offset:2px}
+.slegend{position:absolute;top:96px;left:24px;z-index:2;display:flex;gap:14px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#1d2a25;background:rgba(255,255,255,.85);padding:8px 12px}
+.slegend i{display:inline-block;width:18px;height:4px;vertical-align:middle;margin-right:6px}.slegend .ls{width:10px;height:10px;border-radius:50%;background:var(--vis)}.slegend .lv{background:var(--vis)}
+.stext{padding:60px clamp(22px,4vw,64px) 30vh}
+.shint{color:var(--mute);font-size:12px;letter-spacing:.18em;text-transform:uppercase;margin:0 0 30vh}
+.ssec{min-height:70svh;padding:30px 0 60px;border-top:1px solid var(--line);opacity:.4;transition:opacity .5s}
+.ssec.on,.ssec.send{opacity:1}
+.snum{display:block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--vis);margin-bottom:12px}
+.ssec h2{font-size:clamp(30px,3.4vw,46px);margin:0 0 20px}
+.ssec p{font-size:17px;line-height:1.75}
+.ssec figure{margin:26px 0}.ssec figure img{width:100%;height:auto;display:block;cursor:zoom-in}
+.ssec figcaption{font-size:13px;color:var(--mute);margin-top:8px}
+.v360 iframe{width:100%;aspect-ratio:16/9;border:0;display:block;background:#111}
+.send{min-height:0}
+@media (max-width:900px){
+ .story{grid-template-columns:minmax(0,1fr)}
+ .smap{top:64px;height:46svh;z-index:3}
+ .shud{left:10px;right:10px;bottom:10px;padding:10px 12px;font-size:10px}
+ .slegend{display:none}
+ .stext{padding-top:30px}
+ .shint{margin-bottom:12vh}
+ .ssec{min-height:60svh}
+}
 </style>
 
 <header class="hdr" id="hdr">
@@ -346,5 +388,6 @@ footer .bot{border-top:1px solid rgba(255,255,255,.12);margin-top:44px;padding-t
 <div id="layer"></div>
 
 <script src="data.js"></script>
+<script src="stories.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="app.js"></script>

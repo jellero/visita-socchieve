@@ -224,6 +224,119 @@ function openTrail(id) {
   qr(box.querySelector('#qr'), `${PROD}/${L}/sentieri/${t.id}`);
 }
 
+/* ---------- Percorsi di pietre: racconto interattivo con mappa SVG allo scroll ---------- */
+const SX = {
+  it: { stage: 'Tappa', of: 'di', start: 'Partenza', end: 'Arrivo', back: 'Tutti i percorsi', overview: 'Il percorso completo', scroll: 'Scorri per percorrere il sentiero', v360: 'Foto a 360°', itOnly: '', other: 'Altri percorsi', orig: 'Mappa disegnata per i Percorsi di pietre', loading: 'Caricamento mappa…', pdf: 'Scheda PDF', print: 'Stampa' },
+  en: { stage: 'Stage', of: 'of', start: 'Start', end: 'Finish', back: 'All trails', overview: 'The whole route', scroll: 'Scroll to walk the trail', v360: '360° photo', itOnly: 'Trail description available in Italian.', other: 'More trails', orig: 'Map drawn for the Percorsi di pietre', loading: 'Loading map…', pdf: 'PDF sheet', print: 'Print' },
+  de: { stage: 'Etappe', of: 'von', start: 'Start', end: 'Ziel', back: 'Alle Wege', overview: 'Die ganze Route', scroll: 'Scrollen, um den Weg zu gehen', v360: '360°-Foto', itOnly: 'Wegbeschreibung auf Italienisch.', other: 'Weitere Wege', orig: 'Karte der Percorsi di pietre', loading: 'Karte wird geladen…', pdf: 'PDF-Blatt', print: 'Drucken' },
+  fur: { stage: 'Tape', of: 'di', start: 'Partence', end: 'Rivade', back: 'Ducj i percors', overview: 'Dut il percors', scroll: 'Scor par cjaminâ il troi', v360: 'Foto a 360°', itOnly: 'Descrizion par talian.', other: 'Altris percors', orig: 'Mape dissegnade pai Percorsi di pietre', loading: 'Cjariament…', pdf: 'Schede PDF', print: 'Stampe' }
+};
+const SU = k => (SX[L] || SX.it)[k] || SX.it[k];
+const VISITED = '#da5f06';
+
+function storyPage(id) {
+  const t = trail(id), S = VS_STORIES[id], n = S.s.length;
+  const blocks = b => b.map(x => x.p ? `<p>${esc(x.p)}</p>`
+    : x.img ? `<figure><img loading="lazy" src="img/${x.img}" alt="${esc(x.alt)}" data-simg="img/${x.img}">${x.alt ? `<figcaption>${esc(x.alt)}</figcaption>` : ''}</figure>`
+    : x.v360 ? `<figure class="v360"><iframe loading="lazy" src="${esc(x.v360)}" title="${esc(SU('v360'))}" allowfullscreen></iframe><figcaption>${esc(SU('v360'))}</figcaption></figure>`
+    : x.iframe ? `<figure class="v360"><iframe loading="lazy" src="${esc(x.iframe)}" title="" allowfullscreen></iframe></figure>` : '').join('');
+  const others = VS.trails.filter(x => x.id !== id && x.com === t.com && VS_STORIES[x.id]).slice(0, 3);
+  return `<section class="phero shero"><img src="img/${t.img}" alt=""><div><span class="kick">${esc(U('trails'))} · ${esc(t.com)}</span><h1>${esc(t.n)}</h1><p class="crumb"><a href="#sentieri">← ${esc(SU('back'))}</a></p></div></section>
+  <section class="sinfo"><div class="wrap"><div class="row" style="justify-content:center">${wm(t)}<span class="tag">${esc(t.com)}</span>${dtag(t.d)}${t.est && !t.upd ? '<span class="tag">dati indicativi</span>' : ''}</div>
+    ${t.upd ? '' : `<div class="tdstats"><div><b>${t.km} km</b><span>${esc(U('dist'))}</span></div><div><b>${t.gain} m</b><span>${esc(U('gain'))}</span></div><div><b>${t.h}</b><span>${esc(U('time'))}</span></div><div><b>${t.d}</b><span>${esc(U('diff'))}</span></div></div>`}
+    <p class="lead" style="text-align:center;max-width:760px;margin:0 auto">${esc(T(t.t))}</p></div></section>
+  <section class="story" id="story" style="--vis:${VISITED}">
+    <div class="smap" id="smap" aria-label="${esc(SU('orig'))}"><div class="smapin" id="smapin"><p class="sload">${esc(SU('loading'))}</p></div>
+      <div class="shud"><span id="sstage">${esc(SU('stage'))} 1 ${esc(SU('of'))} ${n}</span><div class="sbar"><i id="sbar"></i></div>
+        <div class="sdots">${S.s.map((s, i) => `<button data-sgo="${i}" aria-label="${esc(SU('stage'))} ${i + 1}: ${esc(s.h)}"></button>`).join('')}</div></div>
+      <div class="slegend"><span><i class="ls"></i>${esc(SU('start'))}</span><span><i class="lv"></i>${esc(U('trails'))}</span></div>
+    </div>
+    <div class="stext">${SU('itOnly') ? `<p class="note">${esc(SU('itOnly'))}</p>` : ''}<p class="shint">↓ ${esc(SU('scroll'))}</p>
+      ${S.s.map((s, i) => `<article class="ssec" data-si="${i}"><span class="snum">${esc(SU('stage'))} ${i + 1} / ${n}</span><h2>${esc(s.h || (i === n - 1 ? SU('overview') : ''))}</h2>${blocks(s.b)}</article>`).join('')}
+      <div class="ssec send"><div class="row">${S.pdf ? `<a class="btn sm" href="${esc(S.pdf)}" target="_blank" rel="noopener">${esc(SU('pdf'))}</a>` : ''}<button class="btn sm" disabled title="Da caricare nel backoffice">${esc(U('gpx'))}</button><a class="btn sm f" href="#sentieri">← ${esc(SU('back'))}</a></div>
+        <div class="row" style="margin-top:24px;align-items:flex-start;flex-wrap:nowrap;gap:18px"><div class="qr" id="qr"></div><p class="small">${esc(U('scan'))}<br><span class="muted" style="overflow-wrap:anywhere">${PROD}/${L}/sentieri/${t.id}</span></p></div></div>
+    </div>
+  </section>
+  ${others.length ? `<section class="band paper"><div class="wrap">${intro(t.com, SU('other'), '')}<div class="tcards" style="margin-top:40px">${others.map(trailCard).join('')}</div></div></section>` : ''}` + footer();
+}
+
+async function initStory(id) {
+  const S = VS_STORIES[id], box = $('#smapin'), root = $('#story');
+  qr($('#qr'), `${PROD}/${L}/sentieri/${id}`);
+  let txt;
+  try { txt = await fetch(S.svg).then(r => { if (!r.ok) throw 0; return r.text(); }); } catch (e) { box.innerHTML = '<p class="sload">Mappa non disponibile</p>'; return; }
+  if (!root.isConnected) return;
+  box.innerHTML = txt.slice(txt.indexOf('<svg'));
+  const svg = box.querySelector('svg'), NS = 'http://www.w3.org/2000/svg';
+  // gli id del file Illustrator sono generici: li togliamo per non collidere con la pagina
+  svg.removeAttribute('width'); svg.removeAttribute('height'); svg.removeAttribute('id'); svg.removeAttribute('style');
+  svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+  const vb = svg.viewBox.baseVal, MW = vb.width, MH = vb.height;
+  const tp = svg.querySelector('[id="trail-path"] path, [id="trail-path"] polyline'), cp = svg.querySelector('[id="camera-path"] path, [id="camera-path"] polyline') || tp;
+  if (!tp) return;
+  const tg = svg.querySelector('[id="trail-path"]'); tg.removeAttribute('display'); tg.style.display = 'inline'; tg.style.opacity = 1;
+  svg.querySelector('[id="camera-path"]')?.setAttribute('display', 'none');
+  const pts = [...svg.querySelectorAll('[id="points"] circle')];
+  svg.querySelector('[id="points"]')?.setAttribute('display', 'none');
+  const TL = tp.getTotalLength(), CL = cp.getTotalLength();
+  // percorso: base tratteggiata + tratto percorso arancione + testa animata
+  tp.style.cssText = 'fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round;opacity:.95';
+  const halo = tp.cloneNode(); halo.style.cssText = 'fill:none;stroke:rgba(30,40,35,.35);stroke-linecap:round;stroke-linejoin:round';
+  const vis = tp.cloneNode(); vis.style.cssText = `fill:none;stroke:${VISITED};stroke-linecap:round;stroke-linejoin:round`;
+  vis.setAttribute('stroke-dasharray', `${TL} ${TL}`);
+  tp.parentNode.insertBefore(halo, tp); tp.parentNode.appendChild(vis);
+  const layer = document.createElementNS(NS, 'g'); svg.appendChild(layer);
+  // tappe: proiezione dei cerchi sul tracciato (alcuni file hanno ARRIVO prima di PARTENZA)
+  const N = 800, samp = []; for (let i = 0; i <= N; i++) { const l = TL * i / N, p = tp.getPointAtLength(l); samp.push([l, p.x, p.y]); }
+  const proj = c => { const x = +c.getAttribute('cx'), y = +c.getAttribute('cy'); let best = samp[0], bd = Infinity; for (const s of samp) { const d = (s[1] - x) ** 2 + (s[2] - y) ** 2; if (d < bd) { bd = d; best = s; } } return best[0]; };
+  const loop = Math.hypot(samp[0][1] - samp[N][1], samp[0][2] - samp[N][2]) < MW * 0.01;
+  let marks = pts.map(c => ({ l: proj(c), x: +c.getAttribute('cx'), y: +c.getAttribute('cy'), name: (c.id || '').toLowerCase() }));
+  marks.forEach(m => { if (/arriv/.test(m.name)) m.l = TL; if (/partenz/.test(m.name)) m.l = 0; });
+  marks.sort((a, b) => a.l - b.l);
+  const anchors = [0, ...marks.map(m => m.l).filter(l => l > TL * .03 && l < TL * .97), TL].filter((v, i, a) => !i || v - a[i - 1] > TL * .02);
+  const dots = marks.map((m, i) => { const g = document.createElementNS(NS, 'g'); g.innerHTML = `<circle class="pdot"/><text class="plab"></text>`; layer.appendChild(g); const lab = i === 0 ? SU('start') : i === marks.length - 1 ? (loop ? '' : SU('end')) : String(i); g.querySelector('text').textContent = lab; return { ...m, g, c: g.firstChild, t: g.lastChild }; });
+  const head = document.createElementNS(NS, 'g'); head.innerHTML = `<circle class="hpulse"/><circle class="hdot"/>`; layer.appendChild(head);
+  const secs = $$('#story .ssec[data-si]'), n = secs.length;
+  const zs = VS_STORIES[id].s.map(s => Math.max(1, s.z || 1));
+  const drawN = Math.max(1, n - (VS_STORIES[id].s[n - 1].stay ? 1 : 0)); // l'ultima tappa "stay" mostra la panoramica
+  const lerp = (a, b, k) => a + (b - a) * k, cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  const lenAt = g => { const k = cl(g) * (anchors.length - 1), i = Math.min(anchors.length - 2, Math.floor(k)); return lerp(anchors[i], anchors[i + 1], k - i); };
+  let cur = { g: 0, z: zs[0] }, tgt = { g: 0, z: zs[0] }, active = -1;
+  function target() {
+    const vh = innerHeight, line = vh * .55; let i = 0, f = 0;
+    secs.forEach((s, k) => { const r = s.getBoundingClientRect(); if (r.top < line) { i = k; f = cl((line - r.top) / Math.max(1, r.height)); } });
+    tgt.g = cl((i + f) / drawN);
+    const zi = zs[i], zn = zs[Math.min(n - 1, i + 1)];
+    tgt.z = VS_STORIES[id].s[i].stay ? zi : lerp(zi, zn, cl((f - .6) / .4));
+    if (i !== active) { active = i; secs.forEach((s, k) => s.classList.toggle('on', k === i)); $$('#story [data-sgo]').forEach((b, k) => { b.classList.toggle('on', k <= i); b.setAttribute('aria-current', k === i); }); $('#sstage').textContent = `${SU('stage')} ${i + 1} ${SU('of')} ${n}${i === n - 1 && drawN < n ? ' · ' + SU('overview') : ''}`; }
+  }
+  function frame() {
+    if (!root.isConnected) return;
+    target();
+    cur.g += (tgt.g - cur.g) * .09; cur.z += (tgt.z - cur.z) * .07;
+    const W = box.clientWidth || 1, H = box.clientHeight || 1, ar = W / H;
+    const fitW = MW / MH > ar ? MW : MH * ar;          // larghezza che mostra tutta la mappa
+    const vw = fitW / (cur.z * (W < 600 ? 1.35 : 1)), vh2 = vw / ar;
+    const L0 = lenAt(cur.g), cpP = cp.getPointAtLength(CL * (L0 / TL)), hp = tp.getPointAtLength(L0);
+    const ov = cl((1.4 - cur.z) / .4);                 // con zoom basso la camera torna al centro mappa
+    let cx = lerp(cpP.x, MW / 2, ov), cy = lerp(cpP.y, MH / 2, ov);
+    if (vw < MW) cx = cl(cx, vw / 2, MW - vw / 2); else cx = MW / 2;
+    if (vh2 < MH) cy = cl(cy, vh2 / 2, MH - vh2 / 2); else cy = MH / 2;
+    svg.setAttribute('viewBox', `${cx - vw / 2} ${cy - vh2 / 2} ${vw} ${vh2}`);
+    const px = Math.max(vw / W, vh2 / H);                // unità SVG per pixel (slice)
+    tp.style.strokeWidth = 3 * px; tp.setAttribute('stroke-dasharray', `${7 * px} ${7 * px}`);
+    halo.style.strokeWidth = 9 * px; vis.style.strokeWidth = 5.5 * px;
+    vis.setAttribute('stroke-dashoffset', TL - L0);
+    head.setAttribute('transform', `translate(${hp.x} ${hp.y})`);
+    head.firstChild.setAttribute('r', 16 * px); head.lastChild.setAttribute('r', 7 * px); head.lastChild.setAttribute('stroke-width', 3 * px);
+    dots.forEach(d => { const on = d.l <= L0 + 1; d.c.setAttribute('cx', d.x); d.c.setAttribute('cy', d.y); d.c.setAttribute('r', (on ? 9 : 7) * px); d.c.setAttribute('stroke-width', 3 * px); d.c.classList.toggle('on', on); d.t.setAttribute('x', d.x + 14 * px); d.t.setAttribute('y', d.y - 12 * px); d.t.style.fontSize = 13 * px + 'px'; d.t.style.strokeWidth = 4 * px; });
+    $('#sbar').style.width = (cur.g * 100).toFixed(1) + '%';
+    requestAnimationFrame(frame);
+  }
+  root.classList.add('ready');
+  requestAnimationFrame(frame);
+}
+
 function qr(el, text) { if (!el) return; try { new QRCode(el, { text, width: 140, height: 140, correctLevel: QRCode.CorrectLevel.M }); } catch (e) { el.textContent = 'QR'; } }
 function modal(html, cls = '') {
   const lay = $('#layer');
@@ -437,6 +550,7 @@ let curView = 'home';
 function route() {
   let h = (location.hash || '#home').slice(1), scrollTo = null, trailId = null;
   if (h.startsWith('sentiero-')) { trailId = h.slice(9); h = 'sentieri'; }
+  if (trailId && window.VS_STORIES && VS_STORIES[trailId] && trail(trailId)) { curView = 'story'; drawNav('sentieri'); $('#layer').innerHTML = ''; document.body.style.overflow = ''; $('#app').innerHTML = storyPage(trailId); $('#app').dataset.ln = ''; window.scrollTo(0, 0); hdrState(); initStory(trailId); return; }
   if (h.startsWith('frazione-')) { scrollTo = h; h = 'territorio'; }
   if (h === 'mappa') { scrollTo = 'mappa'; h = 'home'; }
   if (h.startsWith('totem-')) { totem(h.slice(6)); return; }
@@ -461,6 +575,8 @@ window.addEventListener('hashchange', route);
 document.addEventListener('click', e => {
   const sb = e.target.closest('[data-strip]'); if (sb) { const st = $('#strip'); st.scrollBy({ left: +sb.dataset.strip * st.clientWidth * .8, behavior: 'smooth' }); return; }
   const lg = e.target.closest('[data-lang]'); if (lg) { setLang(lg.dataset.lang); return; }
+  const sg = e.target.closest('[data-sgo]'); if (sg) { const a = document.querySelector(`#story .ssec[data-si="${sg.dataset.sgo}"]`); if (a) window.scrollTo({ top: a.getBoundingClientRect().top + scrollY - innerHeight * .3, behavior: 'smooth' }); return; }
+  const si = e.target.closest('[data-simg]'); if (si) { modal(`<img src="${esc(si.dataset.simg)}" alt="" style="display:block;width:100%;height:auto">`); return; }
   const lb = e.target.closest('[data-lb]'); if (lb) { lightbox(lb.dataset.lb, curView === 'media' ? mlist : null); return; }
   const tp = e.target.closest('[data-trail]'); if (tp && !e.target.closest('.totem')) { location.hash = 'sentiero-' + tp.dataset.trail; return; }
   const vp = e.target.closest('[data-v]'); if (vp && !e.target.closest('.totem,.modal')) { location.hash = 'frazione-' + vp.dataset.v; return; }
