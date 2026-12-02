@@ -1,4 +1,8 @@
+<!doctype html>
+<html lang="it">
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17363b">
 <title>Visita Socchieve</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -45,7 +49,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .btn:disabled{opacity:.4;cursor:default}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.chip{display:inline-flex;align-items:center;min-height:38px;padding:0 16px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:14px;letter-spacing:.04em;border-radius:99px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 16px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:14px;letter-spacing:.04em;border-radius:99px}
 .chip[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
 .tag{display:inline-block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border:1px solid var(--line);color:var(--mute)}
 .tag.r{background:#b6402f;border-color:#b6402f;color:#fff}.tag.y{background:var(--gold);border-color:var(--gold);color:#fff}.tag.g{background:var(--deep);border-color:var(--deep);color:#fff}
@@ -226,7 +230,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,90px);align-items:center}
 .split>img,.split .im{width:100%;object-fit:cover;aspect-ratio:4/5}
 @media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}.split>img,.split .im{aspect-ratio:4/3}}
-.vblock .num{font:300 90px/1 "Cormorant Garamond",serif;color:var(--gold);opacity:.6;display:block}
+.vblock .vnum{font:300 90px/1 "Cormorant Garamond",serif;color:var(--gold);opacity:.6;display:block}
 .vblock h2{margin:4px 0 16px}
 .drop1::first-letter{float:left;font:400 84px/.8 "Cormorant Garamond",serif;color:var(--gold2);margin:8px 12px 0 0}
 .cols2{columns:2 320px;column-gap:48px}
@@ -375,6 +379,83 @@ footer .bot{border-top:1px solid rgba(255,255,255,.12);margin-top:44px;padding-t
  .shint{margin-bottom:12vh}
  .ssec{min-height:60svh}
 }
+
+/* ===== mobile: layout dedicato ===== */
+.menu .mlangs{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.menu .mlangs button{background:none;border:1px solid rgba(255,255,255,.3);color:#fff;font:400 14px "Jost";letter-spacing:.06em;padding:10px 14px;cursor:pointer}
+.menu .mlangs button[aria-pressed=true]{border-color:#f0d29f;color:#f0d29f}
+.vbadge::after{position:absolute;left:50%;top:50%;margin:0;transform:translate(-35%,-50%)}
+@media(max-width:700px){
+ body{font-size:16px}
+ .hdr #langs{display:none}
+ .hdr{padding-top:calc(8px + env(safe-area-inset-top,0px));padding-bottom:8px}
+ .logo b{font-size:22px}.logo img{width:32px}.logo i{font-size:9px;letter-spacing:.16em}
+ .band{padding-block:52px}
+ .vline{height:32px;margin-bottom:16px}
+ .ttl{font-size:24px;letter-spacing:.04em}
+ h2{font-size:30px}
+ .lead{font-size:16px}
+ .scenter h1{font-size:64px}
+ .scenter p{font-size:12px;letter-spacing:.14em}
+ /* tessere home: 2 colonne compatte */
+ .icards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:30px}
+ .icard{padding:18px 14px;gap:4px}
+ .icard svg{width:28px;height:28px;margin-bottom:4px}
+ .icard h3{font-size:17px;line-height:1.2}
+ .icard p,.icard .btn{display:none}
+ .stats4{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:30px}
+ .stats4 div{padding:16px 6px}.stats4 div:nth-child(3){border-left:0}.stats4 div:nth-child(n+3){border-top:1px solid var(--line)}
+ .stats4 b{font-size:38px}
+ /* card sentieri */
+ .tcards{grid-template-columns:minmax(0,1fr);gap:18px}
+ .tstats{left:10px;right:10px;bottom:10px;gap:4px;flex-wrap:nowrap}
+ .tstats span{padding:5px 7px;font-size:13px;flex:1;min-width:0}
+ .tstats span small{font-size:8px;letter-spacing:.08em}
+ /* galleria e video */
+ .mas{columns:2!important;column-gap:8px!important}
+ .mas button{margin-bottom:8px}
+ .band .mas:not(#mgrid){columns:auto!important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .band .mas:not(#mgrid)>button{margin:0}
+ .band .mas:not(#mgrid) img{aspect-ratio:1;object-fit:cover;height:auto}
+ .band .mas:not(#mgrid)>button:nth-child(n+7){display:none}
+ .vids{grid-template-columns:minmax(0,1fr);gap:14px}
+ .vbadge{width:52px;height:52px}
+ /* eventi */
+ .ev{gap:12px;padding:14px 0}
+ .ev .dt{width:56px;padding:6px 2px}.ev .dt b{font-size:26px}.ev .dt small{font-size:10px}
+ .ev h3{font:400 20px/1.2 "Cormorant Garamond",serif;text-transform:none;letter-spacing:0}
+ .evs{grid-template-columns:minmax(0,1fr);gap:18px}
+ .box{padding:22px 18px}
+ .box h3{font-size:15px}
+ /* footer */
+ footer .cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px 18px}
+ footer .cols>div:first-child{grid-column:1/-1}
+ footer h4{font-size:11px}
+ /* mappa illustrata */
+ .mapbox{aspect-ratio:4/3}
+ .vblock .vnum{font-size:54px}
+ .chip{font-size:13px;padding:0 12px}
+ .fbar #mq,.fbar #mv,.fbar #tq{max-width:none!important;width:100%!important;margin-left:0!important}
+ /* racconto percorso */
+ .shero{height:62svh}
+ .shero h1{font-size:44px}
+ .sinfo{padding:28px 0 30px}
+ .sinfo .tdstats b{font-size:24px}.sinfo .tdstats span{font-size:9px;letter-spacing:.08em}
+ .sinfo .lead{font-size:15px}
+ .smap{top:calc(62px + env(safe-area-inset-top,0px));height:38svh}
+ .shud{padding:8px 10px;font-size:10px;letter-spacing:.1em}
+ .sbar{margin:6px 0}
+ .sdots button{height:6px}
+ .stext{padding:22px 18px 20svh}
+ .shint{margin-bottom:20px;font-size:11px}
+ .ssec{min-height:0;padding:22px 0 36px;opacity:1}
+ .ssec h2{font-size:28px;margin-bottom:12px}
+ .ssec p{font-size:16px;line-height:1.65}
+ .ssec figure{margin:18px -18px}
+ .ssec figcaption{padding:0 18px}
+ .ssec.on .snum{color:#fff;background:var(--vis);display:inline-block;padding:3px 8px}
+}
+@media(max-width:380px){.logo i{display:none}.icard h3{font-size:15px}}
 </style>
 
 <header class="hdr" id="hdr">

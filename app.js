@@ -158,7 +158,7 @@ V.home = () => {
 
 V.territorio = () => pageHero('dalungisversomediis.jpg', U('know'), U('terr')) +
   `<section class="band paper"><div class="wrap">${intro(U('villK'), U('villages8'), 'Socchieve si caratterizza per piccoli nuclei abitati distribuiti nella vallata, dove si incontrano il Lumiei e il Tagliamento, il re dei fiumi alpini. Sul versante al sole, attorno alle "taviele" (i campi coltivati), sorgono Lungis, Viaso, Dilignidis e Feltrone; a fondovalle, sulla via attiva sin dai tempi dei Romani, Socchieve, Nonta, Mediis e Priuso, l\'unico oltre il Tagliamento.')}<div class="mapbox" style="margin-top:50px">${mapSVG({ totems: false })}</div>${legend()}</div></section>` +
-  VS.villages.map((v, i) => { const pois = VS.poi.filter(p => p.v === v.n), tr = VS.trails.filter(t => t.from.includes(v.n)); return `<section class="band ${i % 2 ? 'paper' : ''}" id="frazione-${v.id}"><div class="wrap split vblock"><img loading="lazy" src="img/${v.img}" alt="${v.n}" style="order:${i % 2}"><div><span class="num">0${i + 1}</span><span class="kick">${v.alt} m s.l.m.</span><h2>${v.n}</h2><p class="lead" style="margin:0 0 18px;color:var(--ink)">${esc(T(v.t))}</p>${pois.map(p => `<p class="small"><b>${esc(p.n)}</b> · ${esc(p.s)}</p>`).join('')}${tr.length ? `<div class="row" style="margin-top:14px">${tr.map(t => `<a class="chip" href="#sentiero-${t.id}">${wm(t)} ${esc(t.n)}</a>`).join('')}</div>` : ''}</div></div></section>`; }).join('') + footer();
+  VS.villages.map((v, i) => { const pois = VS.poi.filter(p => p.v === v.n), tr = VS.trails.filter(t => t.from.includes(v.n)); return `<section class="band ${i % 2 ? 'paper' : ''}" id="frazione-${v.id}"><div class="wrap split vblock"><img loading="lazy" src="img/${v.img}" alt="${v.n}" style="order:${i % 2}"><div><span class="vnum">0${i + 1}</span><span class="kick">${v.alt} m s.l.m.</span><h2>${v.n}</h2><p class="lead" style="margin:0 0 18px;color:var(--ink)">${esc(T(v.t))}</p>${pois.map(p => `<p class="small"><b>${esc(p.n)}</b> · ${esc(p.s)}</p>`).join('')}${tr.length ? `<div class="row" style="margin-top:14px">${tr.map(t => `<a class="chip" href="#sentiero-${t.id}">${wm(t)} ${esc(t.n)}</a>`).join('')}</div>` : ''}</div></div></section>`; }).join('') + footer();
 
 let tf = { com: 'all', d: 'all', q: '' };
 V.sentieri = () => pageHero('panorama-stali-grant.jpg', U('featK'), U('trails')) + `<section class="band paper"><div class="wrap">${intro('18 ' + U('sTrails'), U('allTrails'), 'I 18 itinerari dei "Percorsi di pietre" tra Ampezzo, Preone e Socchieve, che il progetto Aghis Limpidis e Mons di Pâs collega ai sentieri storici tra i borghi. Ogni percorso ha scheda, foto, PDF e QR per i totem.')}
@@ -236,7 +236,7 @@ const VISITED = '#da5f06';
 
 function storyPage(id) {
   const t = trail(id), S = VS_STORIES[id], n = S.s.length;
-  const blocks = b => b.map(x => x.p ? `<p>${esc(x.p)}</p>`
+  const blocks = b => b.filter(x => !(x.p && /^scarica la mappa/i.test(x.p))).map(x => x.p ? `<p>${esc(x.p)}</p>`
     : x.img ? `<figure><img loading="lazy" src="img/${x.img}" alt="${esc(x.alt)}" data-simg="img/${x.img}">${x.alt ? `<figcaption>${esc(x.alt)}</figcaption>` : ''}</figure>`
     : x.v360 ? `<figure class="v360"><iframe loading="lazy" src="${esc(x.v360)}" title="${esc(SU('v360'))}" allowfullscreen></iframe><figcaption>${esc(SU('v360'))}</figcaption></figure>`
     : x.iframe ? `<figure class="v360"><iframe loading="lazy" src="${esc(x.iframe)}" title="" allowfullscreen></iframe></figure>` : '').join('');
@@ -303,7 +303,7 @@ async function initStory(id) {
   const lenAt = g => { const k = cl(g) * (anchors.length - 1), i = Math.min(anchors.length - 2, Math.floor(k)); return lerp(anchors[i], anchors[i + 1], k - i); };
   let cur = { g: 0, z: zs[0] }, tgt = { g: 0, z: zs[0] }, active = -1;
   function target() {
-    const vh = innerHeight, line = vh * .55; let i = 0, f = 0;
+    const vh = innerHeight, mb = innerWidth <= 900 ? $('#smap').getBoundingClientRect().bottom : 0, line = mb ? mb + (vh - mb) * .35 : vh * .55; let i = 0, f = 0;
     secs.forEach((s, k) => { const r = s.getBoundingClientRect(); if (r.top < line) { i = k; f = cl((line - r.top) / Math.max(1, r.height)); } });
     tgt.g = cl((i + f) / drawN);
     const zi = zs[i], zn = zs[Math.min(n - 1, i + 1)];
@@ -524,7 +524,7 @@ AD.arch = () => `<h2 style="margin-bottom:16px">Architettura proposta</h2><div c
 const NAV = [['home', 'home'], ['territorio', 'terr'], ['sentieri', 'trails'], ['storia', 'culture'], ['progetto', 'project'], ['eventi', 'events'], ['ospitalita', 'stay'], ['servizi', 'services'], ['media', 'media'], ['info', 'info'], ['admin', 'admin']];
 function drawNav(cur) {
   $('#inav').innerHTML = [['territorio', 'terr'], ['sentieri', 'trails'], ['storia', 'culture'], ['eventi', 'events'], ['servizi', 'services']].map(n => `<a href="#${n[0]}" ${cur === n[0] ? 'aria-current="page"' : ''}>${esc(U(n[1]))}</a>`).join('');
-  $('#nav').innerHTML = NAV.map((n, i) => `<a href="#${n[0]}"><small>${String(i + 1).padStart(2, '0')}</small>${esc(U(n[1]))}</a>`).join('') + `<div class="mfoot">${esc(U('menuFoot'))}</div>`;
+  $('#nav').innerHTML = NAV.map((n, i) => `<a href="#${n[0]}"><small>${String(i + 1).padStart(2, '0')}</small>${esc(U(n[1]))}</a>`).join('') + `<div class="mlangs">${VS.langs.map(l => `<button data-lang="${l.k}" aria-pressed="${L === l.k}">${esc(l.n)}</button>`).join('')}</div><div class="mfoot">${esc(U('menuFoot'))}</div>`;
   $('#langs').innerHTML = VS.langs.map(l => `<button data-lang="${l.k}" aria-pressed="${L === l.k}" title="${l.n}">${l.s}</button>`).join('');
   document.documentElement.lang = L;
 }
