@@ -874,7 +874,7 @@ function drawNav(cur) {
   $('#langs').innerHTML = VS.langs.map(l => `<button data-lang="${l.k}" aria-pressed="${L === l.k}" title="${l.n}">${l.s}</button>`).join('');
   document.documentElement.lang = L;
 }
-const hdrState = () => $('#hdr').classList.toggle('solid', curView === 'admin' || window.scrollY > 60);
+const hdrState = () => $('#hdr').classList.toggle('solid', ['admin', 'go', 'privacy', 'accessibilita'].includes(curView) || window.scrollY > 60);
 window.addEventListener('scroll', hdrState, { passive: true });
 let sTimer = null, sI = 0;
 function slider() {

@@ -117,7 +117,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 @media(max-width:600px){.sbar .cap{display:none}.scue{display:none}}
 .phero{position:relative;height:clamp(380px,62svh,620px);display:grid;place-items:center;text-align:center;color:#fff;overflow:hidden}
 .phero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.phero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,.2) 40%,rgba(0,0,0,.5))}
+.phero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,.34) 45%,rgba(0,0,0,.55))}
+.phero div{text-shadow:0 1px 16px rgba(0,0,0,.45)}
 .phero div{position:relative;z-index:1;padding:80px 20px 0}
 .phero h1{font-size:clamp(46px,7.6vw,104px);font-weight:300}
 .phero .kick{color:#f3dfbb}
@@ -337,7 +338,7 @@ footer .bot{border-top:1px solid rgba(255,255,255,.12);margin-top:44px;padding-t
 .medsplit{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start;margin-top:16px}
 .medsplit.has{grid-template-columns:minmax(0,1fr) 320px}
 .bar2{height:6px;background:var(--line);overflow:hidden}.bar2 i{display:block;height:100%;background:var(--gold)}
-@media(max-width:900px){.adm{grid-template-columns:minmax(0,1fr)}.adm aside{display:flex;overflow-x:auto;gap:4px;padding:8px}.adm aside button{white-space:nowrap;width:auto}.adm aside .ah{display:none}.medsplit.has{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.adm{grid-template-columns:minmax(0,1fr)}.adm aside{display:flex;overflow-x:auto;gap:4px;padding:8px}.adm aside button{white-space:nowrap;width:auto;flex:none}.adm aside .ah{display:none}.medsplit.has{grid-template-columns:minmax(0,1fr)}}
 .totem{position:fixed;inset:0;z-index:90;background:var(--deep);color:#fff;display:grid;grid-template-rows:auto auto 1fr auto;font-size:20px}
 .totem .th{display:flex;align-items:center;gap:16px;padding:18px 26px;background:#0f2427}
 .totem .th h1{font-size:38px}
@@ -495,7 +496,9 @@ footer .bot{border-top:1px solid rgba(255,255,255,.12);margin-top:44px;padding-t
 .tstat.r{border-color:#c8372a}.tstat.none{color:var(--mute)}
 .sdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-left:auto}
 .shero .row{justify-content:center;gap:10px;flex-wrap:wrap}
-.legal h3{margin:30px 0 8px}.legal ul{padding-left:20px}.legal li{margin:6px 0}
+.legal h3{margin:30px 0 8px}
+.legal p,.legal ul,.legal h3{text-align:left}
+.sinfo .wrap{padding-inline:20px}.legal ul{padding-left:20px}.legal li{margin:6px 0}
 .prop h2{margin-bottom:6px}.ph3{font:500 13px/1.4 "Jost",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2);margin:22px 0 4px}
 .plist2{padding-left:20px;margin:6px 0 14px}.plist2 li{margin:6px 0}
 .pdemo{display:flex;flex-direction:column;gap:12px;align-items:stretch}.pdemo>.tag{align-self:flex-start}
@@ -522,7 +525,7 @@ footer .bot{border-top:1px solid rgba(255,255,255,.12);margin-top:44px;padding-t
 <div id="app"></div>
 <div id="layer"></div>
 
-<script src="data.js?v=1bd701e7"></script>
-<script src="stories.js?v=1bd701e7"></script>
+<script src="data.js?v=bb877374"></script>
+<script src="stories.js?v=bb877374"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="app.js?v=1bd701e7"></script>
+<script src="app.js?v=bb877374"></script>
