@@ -110,9 +110,9 @@ function footer() {
   return `<section class="band paper" style="padding-block:56px"><div class="wrap"><p class="kick" style="text-align:center">${esc(U('partK'))}</p><div class="logos" style="margin-top:20px">${[['logo_logo-parcodolomitifriulane.jpg', 'http://www.parcodolomitifriulane.it/', 'Parco Dolomiti Friulane'], ['logo_logo-carniarmonie.png', 'https://carniarmonie.it/luoghi/socchieve/', 'Carniarmonie'], ['logo_logo_bai_trasparente-223x300.png', 'https://www.borghiautenticiditalia.it/', 'Borghi Autentici d\'Italia'], ['logo_logo-archeofriuli.png', 'http://www.archeofriuli.it/', 'ArcheoFriuli'], ['logo_borghi-viaggio-italiano-logo.png', 'https://borghi.cultura.gov.it/category/socchieve/', 'Borghi – Viaggio italiano']].map(l => `<a href="${l[1]}" title="${esc(l[2])}"><img src="img/${l[0]}" alt="${esc(l[2])}"></a>`).join('')}</div></div></section>
   <footer class="band" style="padding-block:64px 28px"><div class="wrap"><div class="cols">
   <div><a class="logo" href="#home" style="color:#fff;margin-bottom:18px"><img src="img/stemma.png" alt=""><span><b>Visita Socchieve</b><i>Carnia · Alta Val Tagliamento</i></span></a><p>${esc(U('footerNote'))}</p><p>Nonta · Mediis · Priuso · Lungis · Dilignidis · Feltrone · Viaso · Socchieve</p></div>
-  <div><h4>${esc(U('trails'))}</h4><p><a href="#sentieri">${esc(U('allTrails'))}</a><br><a href="#territorio">${esc(U('terr'))}</a><br><a href="#storia">${esc(U('culture'))}</a><br><a href="#progetto">${esc(U('project'))}</a></p></div>
+  <div><h4>${esc(U('trails'))}</h4><p><a href="#sentieri">${esc(U('allTrails'))}</a><br><a href="#territorio">${esc(U('terr'))}</a><br><a href="#storia">${esc(U('culture'))}</a><br><a href="#progetto">${esc(U('project'))}</a><br><a href="#pani">${esc(U('pani'))}</a></p></div>
   <div><h4>${esc(U('services'))}</h4><p><a href="#servizi">112 · ${esc(U('emergency'))}</a><br><a href="#ospitalita">${esc(U('stay'))}</a><br><a href="#eventi">${esc(U('events'))}</a><br><a href="#media">${esc(U('media'))}</a></p></div>
-  <div><h4>${esc(U('info'))}</h4><p>Comune di Socchieve<br>tel. +39 0433 80080<br><a href="http://www.comune.socchieve.ud.it/">comune.socchieve.ud.it</a></p></div>
+  <div><h4>${esc(U('info'))}</h4><p>Comune di Socchieve<br><a href="tel:+39043380080">tel. +39 0433 80080</a><br><a href="http://www.comune.socchieve.ud.it/">comune.socchieve.ud.it</a></p></div>
   </div><div class="bot"><span>© Comune di Socchieve · ${esc(U('demoNote'))}</span><span><a href="#admin">${esc(U('admin'))}</a> · <a href="#totem-T01">${esc(U('totem'))} T01</a> · Privacy · Accessibilità</span></div></div></footer>`;
 }
 
@@ -167,7 +167,8 @@ V.sentieri = () => pageHero('panorama-stali-grant.jpg', U('featK'), U('trails'))
 function drawTrails() {
   const q = tf.q.toLowerCase();
   const list = VS.trails.filter(t => (tf.com === 'all' || t.com === tf.com) && (tf.d === 'all' || t.d === tf.d) && (!q || (t.n + ' ' + T(t.t) + ' ' + t.from).toLowerCase().includes(q)));
-  $('#tlist').innerHTML = list.map(trailCard).join('') || `<p class="muted">—</p>`;
+  $('#tlist').innerHTML = list.map(trailCard).join('') || `<div class="empty"><p>${esc(U('noTrails'))}</p><button class="btn sm" id="treset">${esc(U('resetFilters'))}</button></div>`;
+  const rb = $('#treset'); if (rb) rb.onclick = () => { tf.com = 'all'; tf.d = 'all'; tf.q = ''; $('#app').dataset.ln = ''; route(); const f = $('#tfilters'); if (f) f.scrollIntoView({ block: 'start' }); };
   $('#tcount').textContent = list.length + ' ' + U('results');
   $('#tmap').innerHTML = mapSVG({ trails: list });
 }
@@ -283,7 +284,7 @@ function drawMedia() {
   $('#more').hidden = mf.n >= mlist.length;
 }
 
-V.info = () => pageHero('panoramica_dilignidis.jpg', U('getHere'), U('info')) + `<section class="band paper"><div class="wrap split" style="align-items:start"><div><span class="kick">${esc(U('getHere'))}</span><h2 style="margin-bottom:20px">Raggiungere Socchieve</h2><p><b>In auto</b> · autostrada A23, uscita Carnia; poi verso Tolmezzo e la SS 52 Carnica in direzione Ampezzo e Passo della Mauria. Socchieve è a circa 20 km da Tolmezzo.</p><p><b>In treno</b> · stazione di Carnia sulla linea Udine–Tarvisio, poi autobus TPL FVG per l'alta Val Tagliamento.</p><p><b>In aereo</b> · Trieste Airport (circa 110 km), Venezia (circa 170 km).</p><h3 style="margin-top:30px">Comune di Socchieve</h3><p>Municipio: +39 0433 80080<br>Sito istituzionale: <a href="http://www.comune.socchieve.ud.it/">comune.socchieve.ud.it</a></p></div>
+V.info = () => pageHero('panoramica_dilignidis.jpg', U('getHere'), U('info')) + `<section class="band paper"><div class="wrap split" style="align-items:start"><div><span class="kick">${esc(U('getHere'))}</span><h2 style="margin-bottom:20px">Raggiungere Socchieve</h2><p><b>In auto</b> · autostrada A23, uscita Carnia; poi verso Tolmezzo e la SS 52 Carnica in direzione Ampezzo e Passo della Mauria. Socchieve è a circa 20 km da Tolmezzo.</p><p><b>In treno</b> · stazione di Carnia sulla linea Udine–Tarvisio, poi autobus TPL FVG per l'alta Val Tagliamento.</p><p><b>In aereo</b> · Trieste Airport (circa 110 km), Venezia (circa 170 km).</p><h3 style="margin-top:30px">Comune di Socchieve</h3><p>Municipio: <a href="tel:+39043380080">+39 0433 80080</a><br>Sito istituzionale: <a href="http://www.comune.socchieve.ud.it/">comune.socchieve.ud.it</a></p></div>
   <form class="box" id="cform"><h3>${I.book}${esc(U('contactForm'))}</h3><div class="f2"><div><label for="cn">${esc(U('name'))}</label><input id="cn" required></div><div><label for="ce">${esc(U('mail'))}</label><input id="ce" type="email" required></div></div><div style="margin-top:14px"><label for="cm">${esc(U('message'))}</label><textarea id="cm" required></textarea></div><p class="small muted">Nel sito reale: protezione antispam invisibile e informativa privacy.</p><button class="btn f">${esc(U('send'))}</button><p id="cok" class="note" hidden style="margin-top:14px"></p></form></div></section>` + footer();
 
 /* ---------- dettaglio sentiero ---------- */
