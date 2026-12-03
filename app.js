@@ -185,9 +185,81 @@ V.progetto = () => pageHero('sentiero-pieve-di-castoia-e-stavolo-gerin.jpg', 'Ac
   ${[['Sentieri storici tra i borghi', 'Mappatura dei percorsi sulle mappe ottocentesche, documentazione fotografica, segnaletica e ripristino.', 'sentiero-pieve-di-castoia-e-stavolo-gerin.jpg'], ['Cime CreAttive', 'Il primo coworking comunale della Carnia, nel Centro culturale di Socchieve: postazioni, sala riunioni e incubatore d\'impresa con Friuli Innovazione.', 'socchieve.jpg'], ['Arte sacra delle pievi', 'Digitalizzazione del patrimonio artistico religioso delle chiese dell\'alta Val Tagliamento, con Curia e Soprintendenza.', 'chiesa-san-martino.jpg'], ['Archivio storico', 'Nuova sede, riordino e digitalizzazione. Apertura straordinaria il 23 maggio 2026.', 'iscrizione-pietra-2.jpg'], ['Comunità e associazioni', 'Formazione per gli enti del terzo settore, letture condivise, teatro di strada, residenze artistiche.', 'panchinamelars.jpg'], ['Pinacoteca Davanzo', 'Pannelli informativi a Palazzo Unfer di Ampezzo, sede anche del Museo Geologico della Carnia.', 'panoramica-ampezzo.jpg']].map(a => `<div class="card"><img loading="lazy" src="img/${a[2]}" alt=""><div class="b"><h3>${a[0]}</h3><p>${a[1]}</p></div></div>`).join('')}</div></div></section>
   <section class="band dark"><div class="wrap split" style="align-items:start"><div><span class="kick">Rete informativa</span><h2>I totem sul territorio</h2><p class="lead" style="margin:18px 0 24px">Ogni totem mostra mappa, sentieri in partenza, numeri utili ed eventi in quattro lingue. I contenuti arrivano dallo stesso backoffice del sito.</p><div class="scroll"><table style="color:#e9e6e0"><tbody>${totems.map(t => `<tr><td class="nw" style="border-color:rgba(255,255,255,.15)"><b>${t.id}</b></td><td style="border-color:rgba(255,255,255,.15)">${esc(t.n)}<br><span class="small" style="opacity:.7">${esc(t.com)} · ${t.trails.length} ${esc(U('trails'))}</span></td><td style="border-color:rgba(255,255,255,.15)"><a class="btn sm w" href="#totem-${t.id}">${esc(U('open'))}</a></td></tr>`).join('')}</tbody></table></div><p class="small" style="opacity:.7">Ubicazioni proposte per la demo, da confermare con i tre Comuni.</p></div><div><div class="mapbox">${mapSVG({ trails: [] })}</div>${legend()}</div></div></section>
   <section class="band paper"><div class="wrap">${intro('In rete con i vicini', 'Altri progetti intercomunali', '')}<div class="cards" style="grid-template-columns:repeat(auto-fill,minmax(340px,1fr));margin-top:50px">
-  <div class="card"><img src="img/panorama-stali-grant.jpg" alt=""><div class="b"><span class="tag">L.R. 25/2016 FVG</span><h3>Progetto di paesaggio del Col Gentile</h3><p>Socchieve capofila con Ampezzo, Enemonzo, Ovaro e Raveo: rigenerazione del paesaggio e turismo sostenibile attorno al Col Gentile e alla conca di Pani.</p><a class="more" href="https://www.regione.fvg.it/rafvg/export/sites/default/RAFVG/ambiente-territorio/pianificazione-gestione-territorio/FOGLIA35/allegati/13_SocchieveAmpezzo_compressed.pdf">Relazione di progetto →</a></div></div>
+  <div class="card"><img src="img/pani/conca-panorama.jpg" alt=""><div class="b"><span class="tag">L.R. 25/2016 FVG</span><h3>Allerta i sensi · Conca di Pani</h3><p>Socchieve capofila con Ampezzo, Enemonzo, Ovaro e Raveo: rigenerazione del paesaggio e turismo sostenibile attorno al Col Gentile e alla conca di Pani.</p><a class="more" href="#pani">Allerta i sensi: la pagina del progetto →</a></div></div>
   <div class="card"><img src="img/percorsidipietra.jpg" alt="" style="object-position:top"><div class="b"><span class="tag">2017</span><h3>Percorsi di Pietre</h3><p>Offerta turistica congiunta di Ampezzo (capofila), Preone e Socchieve: da qui vengono i 18 itinerari, la scoperta della frana di Borta del 1692 e la geologia per i più piccoli.</p></div></div></div>
   <p class="small muted" style="text-align:center;margin-top:30px">Fonti: <a href="https://borghi.cultura.gov.it/category/socchieve/">borghi.cultura.gov.it</a>, Comune di Ampezzo, Studio Nord News. Contenuti da validare con gli uffici.</p></div></section>` + footer();
+
+/* Conca di Pani: progetto di paesaggio "Allerta i sensi" (2018) */
+const PANI_DOC = 'docs/allerta-i-sensi-relazione-pani-2018.pdf';
+const pfig = (f, cap, cls = '') => `<figure class="pfig ${cls}"><img loading="lazy" src="img/pani/${f}" alt="${esc(cap)}" data-simg="img/pani/${f}"><figcaption>${esc(cap)}</figcaption></figure>`;
+V.pani = () => pageHero('pani/conca-panorama.jpg', 'Col Gentile · Carnia 1944', 'Allerta i sensi', 'Conca di Pani') +
+  `<section class="band paper"><div class="wrap">${intro('Progetto di paesaggio · 2018', 'La Conca di Pani', 'Rigenerazione dei paesaggi di alta quota sul Col Gentile: storie di luoghi, persone e natura tra Pani e gli Stavoli della Congregazione. Cinque Comuni insieme, con Socchieve capofila, per un turismo lento e rispettoso.')}
+  <div class="stats4"><div><b>5</b><span>Comuni</span></div><div><b>~1000 m</b><span>quota della conca</span></div><div><b>18,9 km</b><span>sentieri da recuperare</span></div><div><b>1944</b><span>la battaglia di Pani</span></div></div>
+  <p class="small muted" style="text-align:center;margin-top:22px">Socchieve (capofila) · Ampezzo · Enemonzo · Ovaro · Raveo — finanziato dalla Regione FVG (L.R. 25/2016, art. 5)</p></div></section>
+
+  <section class="band"><div class="wrap split" style="align-items:start"><div><span class="kick">Una terra alta abitata</span><h2>Un lembo di paradiso</h2>
+  <p class="drop1" style="margin-top:20px">Pani non è un paese, ma una costellazione di casali e stavoli sparsi in una conca prativa tra i 968 e i 1.050 metri, nel bacino superiore del torrente Chiarzò. È divisa tra i comuni di Raveo, Enemonzo e Socchieve, e collegata da sentieri e mulattiere alla Val Tagliamento e alla Val Degano.</p>
+  <p>Esposta al sole e con un suolo fertile, la conca è stata abitata in modo stabile, cosa rarissima a queste quote in Carnia. Qui maturavano meli, peri e ciliegi, con le ciliegie pronte ad agosto. Nel 1886 la guida alpinistica di Rinaldo Bassi la descriveva come <i>«una delle posizioni più incantevoli della Carnia, un lembo di paradiso»</i>.</p>
+  <p>La tradizione racconta di una Pani più grande, ridotta da un'epidemia nel Trecento. Poco lontano, sul Monte Sorantri, gli archeologi hanno trovato un abitato frequentato almeno dall'VIII secolo a.C. e un luogo di culto celtico.</p></div>
+  <div class="pstack">${pfig('vista-da-pani.jpg', 'Vista da Pani verso la valle del Tagliamento')}${pfig('conca-autunno.jpg', 'La conca in autunno')}</div></div></section>
+
+  <section class="band paper"><div class="wrap split" style="align-items:start"><div><span class="kick">Pani nel tempo</span><h2>Dalla preistoria a oggi</h2><div class="tl">${[
+    ['VIII sec. a.C.', 'Sul Monte Sorantri, ai margini della conca, un insediamento d\'altura; dal III sec. a.C. un luogo di culto celtico legato alla guerra.'],
+    ['Trecento', 'Secondo la tradizione, una pestilenza riduce il popolamento della conca.'],
+    ['1665', 'Una data incisa su un tavolo di pietra in casa Taddio testimonia la vita a Pani.'],
+    ['1734', 'Gli statuti di Raveo regolano il pascolo delle pecore «di Raveo, et di Pani».'],
+    ['1836', 'Il lascito di Giacomo Taddio alla Congregazione di carità di Ampezzo: nascono gli Stavoli della Congregazione.'],
+    ['1886–1898', 'Le guide di Rinaldo Bassi e Giovanni Marinelli descrivono la conca, i suoi frutti e i casali sparsi.'],
+    ['Nov. 1944', 'Dal 17 al 20 novembre la battaglia di Pani, nella Zona libera della Carnia.'],
+    ['2013', 'Giovanni Spangaro propone di valorizzare gli Stavoli della Congregazione: nasce l\'idea del progetto.'],
+    ['2018', 'Convenzione tra i cinque Comuni, Summer School Dolomiti UNESCO a Pani e progetto "Allerta i sensi".']
+  ].map(r => `<div><b>${r[0]}</b><p style="margin:0">${r[1]}</p></div>`).join('')}</div></div>
+  <div class="pstack">${pfig('stavolo-storico.jpg', 'Uno stavolo di Pani in una foto storica')}${pfig('stavoli-pani-2.jpg', 'Stavoli sparsi nei prati della conca')}</div></div></section>
+
+  <section class="band"><div class="wrap">${intro('Stâlis', 'Gli Stavoli della Congregazione', '')}
+  <div class="cols2" style="margin-top:44px"><p>Lo stâli è soprattutto un deposito di fieno: per settimane o per tutta l'estate ospita anche il bestiame e le persone che lo curano, e un locale dove si lavora il latte. Dalla quantità di fieno dipendeva quanti animali una famiglia poteva mantenere d'inverno, nelle stalle del paese.</p>
+  <p>Al margine ovest della conca, in Comune di Socchieve, tre stavoli sono da quasi due secoli un bene collettivo. Nel 1836 Giacomo Taddio li lasciò alla Congregazione di carità di Ampezzo; soppressa la Congregazione, passarono all'Ente comunale di assistenza e poi al Comune di Ampezzo.</p>
+  <p>Stanno su un grande prato panoramico a 1.085, 1.070 e 1.045 metri, lungo la strada che sale da Enemonzo. Due erano stalla e fienile, quello centrale abitazione. Il progetto prevede di completarne il recupero: lo stavolo basso per incontri, didattica e un ricovero tipo bivacco, quelli alti per l'ospitalità di escursionisti, pellegrini del Cammino delle Pievi e corsi.</p>
+  <p>Nel settembre 2018 lo stavolo basso ha ospitato una giornata della Summer School Dolomiti UNESCO, come prova del suo uso futuro.</p></div>
+  <div class="pgrid">${pfig('stavolo-faggio.jpg', 'Stavolo nella conca di Pani')}${pfig('stavolo-escursionisti.jpg', 'Escursionisti a uno stavolo della conca')}${pfig('stavolo-basso-conferenza.jpg', 'Stavolo basso della Congregazione: la giornata della Summer School 2018')}${pfig('stavolo-basso-summer.jpg', 'Stavolo basso: prova di utilizzo come sala conferenze')}</div></div></section>
+
+  <section class="band dark"><div class="wrap split" style="align-items:start"><div><span class="kick">Carnia 1944</span><h2>La battaglia di Pani</h2>
+  <p class="lead" style="margin:18px 0 20px;text-align:left">Nell'estate del 1944 la Carnia e l'Alto Friuli diventano una delle più grandi "zone libere" d'Europa: 2.580 km² e circa 90.000 abitanti, con sindaci e giunte eletti dalla popolazione.</p>
+  <p>In ottobre l'offensiva tedesca e cosacca respinge i partigiani oltre le Alpi Carniche. Una delle ultime sacche di resistenza è proprio la conca di Pani, controllata dal Battaglione Friuli: pendii aperti dominati da costoni, boschi fitti e passaggi obbligati, da cui «si vedeva fino alle caserme di Tolmezzo».</p>
+  <p>Dal 17 al 20 novembre 1944 circa 150 partigiani affrontano circa 4.000 uomini. Conoscendo il territorio, riescono a contenere gli attacchi e a ritirarsi senza perdite rilevanti: la sera del 20 il battaglione si riunisce allo stavolo Cervias e marcia verso Feltrone, Lungis e Viaso, in direzione della conca di Caprizi.</p>
+  <p class="small" style="opacity:.75">Fonti: T. De Caneva "Ape", <i>La battaglia di Pani di Raveo</i> (IFSML, 1971); testi di Luca Marin per il progetto.</p></div>
+  <div class="pstack">${pfig('zona-libera-1944.jpg', 'La Zona libera della Carnia e dell\'Alto Friuli nel settembre 1944')}${pfig('ampezzo-repubblica.jpg', 'Ampezzo, capitale della Repubblica libera della Carnia')}</div></div></section>
+
+  <section class="band paper"><div class="wrap">${intro('Racconti a cielo aperto', 'I luoghi della battaglia', 'Le postazioni partigiane erano punti panoramici eccezionali. Il progetto le segnala con "cippi", senza cartelli invadenti: tracce e indizi da scoprire, in cui entrare per leggere il paesaggio. Dove il bosco ha chiuso la vista, si prevede di riaprire i prati.')}
+  <div class="split" style="margin-top:44px;align-items:start"><div class="plist">${[
+    ['Forca di Pani', '1.139 m', 'postazione di difesa; oggi partenza dei sentieri per Pani e Casera Chiarzò'],
+    ['Stali Grant', '1.036 m', 'punto prestabilito di ripiegamento dei partigiani da Forca di Pani'],
+    ['Casera Chiarzò', '1.393 m', 'punto di ripiegamento, distrutta dai cosacchi nel marzo 1945'],
+    ['Ruvis Blances', '1.183 m', 'postazione n. 2, comandata da "Torello"'],
+    ['Cul di Pani', '814 m', 'postazione n. 3, comandata da "Lupo"'],
+    ['Stavolo Cervias', '992 m', 'postazione n. 4 e sede della brigata Osoppo; punto di raccolta per la ritirata'],
+    ['Malga Avedrugno', '1.533 m', 'sede della "scuola quadri" della brigata Garibaldi Carnia, bruciata nel marzo 1945'],
+    ['Stavoli Valdie', '810 m', 'qui si scontrano cosacchi e partigiani all\'alba del 19 novembre']
+  ].map(r => `<div><b>${r[0]}</b><span class="q">${r[1]}</span><p>${r[2]}</p></div>`).join('')}</div>
+  <div>${pfig('mappa-luoghi-battaglia.jpg', 'I luoghi della battaglia nella conca (tavola di progetto, beni culturali)')}${pfig('cippo-progetto.jpg', 'Proposta di cippo per le postazioni', 'sm')}</div></div></div></section>
+
+  <section class="band"><div class="wrap">${intro('Tre reti', 'Cosa prevede il progetto', 'Un\'idea di fondo: recuperare, mantenere e riusare quello che c\'è, invece di costruire di nuovo.')}
+  <div class="cards" style="margin-top:50px">
+  <div class="card"><img loading="lazy" src="img/pani/stavoli-pani-1.jpg" alt=""><div class="b"><span class="tag">Beni culturali</span><h3>Racconti a cielo aperto</h3><p>Recupero dei tre Stavoli della Congregazione, i luoghi della battaglia del 1944 segnati da cippi, il sito archeologico del Monte Sorantri.</p></div></div>
+  <div class="card"><img loading="lazy" src="img/pani/percorsi-tematici.jpg" alt="" style="object-fit:contain;background:#fff"><div class="b"><span class="tag">Mobilità lenta</span><h3>Sentieri e mulattiere</h3><p>18,9 km di antichi tracciati da ripulire, in cinque circuiti di diversa difficoltà. Si parte dagli Stavoli della Congregazione o dagli stavoli di Valdie, in collegamento con i sentieri CAI, i Cammini e le ciclovie.</p></div></div>
+  <div class="card"><img loading="lazy" src="img/pani/albero-prato.jpg" alt=""><div class="b"><span class="tag">Rete ecologica</span><h3>Prati e pascoli</h3><p>Riaprire le radure che il bosco sta chiudendo, accanto all'area protetta del Col Gentile (ZSC, 1.038 ettari), insieme alle aziende agricole ancora attive a Pani.</p></div></div></div>
+  <p class="note" style="margin:36px auto 0;max-width:760px">Il progetto è del 2018: la prima fase è stata finanziata (stavolo basso, sentiero Forca di Pani – Stali Grant, primi prati), le altre sono proposte per bandi futuri. I testi di questa pagina riassumono la relazione: per i dettagli e lo stato dei lavori fa fede il Comune.</p></div></section>
+
+  <section class="band paper"><div class="wrap">${intro('Le tavole', 'Le mappe del progetto', 'Scala 1:25.000. Tocca una tavola per ingrandirla.')}
+  <div class="tavs">${[['I luoghi della natura alla scala vasta', 'A. De Mezzo'], ['I luoghi della storia alla scala vasta', 'da T. De Caneva, 1971'], ['I luoghi e percorsi del turismo', ''], ['Percorsi tematici e luoghi strategici', '']].map((t, i) => `<figure><button data-simg="img/pani/tavola-${i + 1}.jpg" aria-label="Ingrandisci tavola ${i + 1}"><img loading="lazy" src="img/pani/tavola-${i + 1}-th.jpg" alt=""></button><figcaption><b>Tav. ${i + 1}</b> ${esc(t[0])}${t[1] ? `<br><span class="small muted">${esc(t[1])}</span>` : ''}<br><a class="more" href="img/pani/tavola-${i + 1}.jpg" download>Scarica →</a></figcaption></figure>`).join('')}</div></div></section>
+
+  <section class="band"><div class="wrap">${intro('Cammina la conca', 'I percorsi verso Pani', '')}
+  <div class="tcards" style="margin-top:44px">${['pani', 'nolia', 'chiarzo'].map(id => trail(id)).filter(Boolean).map(trailCard).join('')}</div></div></section>
+
+  <section class="band dark"><div class="wrap narrow" style="text-align:center"><span class="kick">"Allertati, i sensi si affinano"</span><h2>La relazione completa</h2>
+  <p class="lead" style="margin:16px auto 26px">126 pagine: storia del paesaggio, la battaglia di Pani con documenti e testimonianze, natura, percorsi e schede di progetto.</p>
+  <a class="btn f" href="${PANI_DOC}" download>Scarica il PDF (25 MB)</a>
+  <p class="small" style="opacity:.75;margin-top:30px">© Progetto Pani, arch. Paola Cigalotto, 2018 · con A. De Mezzo (rete ecologica), I. Sandri (stavolo), C. Lorenzini (storia del paesaggio), L. Marin (Carnia 1944), O. Meneghini (fattibilità economica) · patrocinio CarniaMusei, IFSML, Università di Udine.</p></div></section>` + footer();
 
 const EVIMG = ['chiesa-san-martino.jpg', 'socchieve.jpg', 'sentiero-pieve-di-castoia-e-stavolo-gerin.jpg', 'interno-ristorantecervo.jpg', 'iscrizione-pietra-2.jpg', 'panoramica-ampezzo.jpg', 'borgsiegalungis.jpg', 'fiore.jpg', 'panchinamelars.jpg'];
 function evRow(e) { const f = fmtDate(e.d); return `<div class="ev"><div class="dt"><b>${f.d}</b><small>${f.m} ${f.y}</small></div><div><h3>${esc(e.n)}</h3><p class="small muted" style="margin:2px 0 0">${esc(e.p)}${e.sample ? ' · ' + esc(U('sample')) : ''}</p></div></div>`; }
@@ -235,7 +307,7 @@ const VISITED = '#da5f06';
 
 function storyPage(id) {
   const t = trail(id), S = VS_STORIES[id], n = S.s.length;
-  const blocks = b => b.filter(x => !x.v360 && !x.iframe && !(x.p && /^scarica la mappa/i.test(x.p))).map(x => x.p ? `<p>${esc(x.p)}</p>`
+  const blocks = b => b.filter(x => !x.v360 && !x.iframe && !(x.p && /^scarica la mappa/i.test(x.p))).map(x => x.box ? `<aside class="sbox"><span class="kick">${esc(x.box.k || 'Allerta i sensi')}</span><h4>${esc(x.box.h)}</h4><p>${esc(x.box.p)}</p>${x.box.link ? `<a class="more" href="${esc(x.box.link)}">${esc(x.box.lt || 'Scopri il progetto')} →</a>` : ''}</aside>` : x.p ? `<p>${esc(x.p)}</p>`
     : x.img ? `<figure><img loading="lazy" src="img/${x.img}" alt="${esc(x.alt)}" data-simg="img/${x.img}">${x.alt ? `<figcaption>${esc(x.alt)}</figcaption>` : ''}</figure>`
     : x.v360 ? `<figure class="v360"><iframe loading="lazy" src="${esc(x.v360)}" title="${esc(SU('v360'))}" allowfullscreen></iframe><figcaption>${esc(SU('v360'))}</figcaption></figure>`
     : x.iframe ? `<figure class="v360"><iframe loading="lazy" src="${esc(x.iframe)}" title="" allowfullscreen></iframe></figure>` : '').join('');
@@ -526,7 +598,7 @@ AD.arch = () => `<h2 style="margin-bottom:16px">Architettura proposta</h2><div c
 ].map(c => `<div class="panel" style="margin:0"><h3>${c[0]}</h3><p class="small">${c[1]}</p></div>`).join('')}</div>`;
 
 /* ---------- router e navigazione ---------- */
-const NAV = [['home', 'home'], ['territorio', 'terr'], ['sentieri', 'trails'], ['storia', 'culture'], ['progetto', 'project'], ['eventi', 'events'], ['ospitalita', 'stay'], ['servizi', 'services'], ['media', 'media'], ['info', 'info'], ['admin', 'admin']];
+const NAV = [['home', 'home'], ['territorio', 'terr'], ['sentieri', 'trails'], ['storia', 'culture'], ['progetto', 'project'], ['pani', 'pani'], ['eventi', 'events'], ['ospitalita', 'stay'], ['servizi', 'services'], ['media', 'media'], ['info', 'info'], ['admin', 'admin']];
 function drawNav(cur) {
   $('#inav').innerHTML = [['territorio', 'terr'], ['sentieri', 'trails'], ['storia', 'culture'], ['eventi', 'events'], ['servizi', 'services']].map(n => `<a href="#${n[0]}" ${cur === n[0] ? 'aria-current="page"' : ''}>${esc(U(n[1]))}</a>`).join('');
   $('#nav').innerHTML = NAV.map((n, i) => `<a href="#${n[0]}"><small>${String(i + 1).padStart(2, '0')}</small>${esc(U(n[1]))}</a>`).join('') + `<div class="mlangs">${VS.langs.map(l => `<button data-lang="${l.k}" aria-pressed="${L === l.k}">${esc(l.n)}</button>`).join('')}</div><div class="mfoot">${esc(U('menuFoot'))}</div>`;
