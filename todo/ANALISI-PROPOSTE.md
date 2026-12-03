@@ -14,6 +14,8 @@ _Dicembre 2026. Confronto con siti turistici di realtà simili: Trentino, Alto A
 - [x] Sito installabile sul telefono e consultabile offline; pulsante "Salva per l'uso offline" in ogni percorso.
 - [x] Pagine Privacy e Accessibilità (bozze da validare dal Comune/DPO; la dichiarazione ufficiale va fatta sul modulo AgID).
 - [x] Racconti dei percorsi e pagina Conca di Pani in inglese e tedesco (`stories.en.js`, `stories.de.js`; sorgenti in `tools/i18n/`).
+- [x] **QR già stampati (`visitasocchieve.it/go`)**: l'indirizzo resta valido. Apre la pagina "Sei sui sentieri" di Allerta i Sensi: con la posizione mostra il luogo più vicino (o "Sei qui" entro 400 m), senza posizione l'elenco dei luoghi. Coordinate prese da OpenStreetMap, da verificare sul posto; Ruvis Blances e Stavolo Cervias senza posizione.
+- [x] I vecchi indirizzi del sito Drupal (`/territorio`, `/contatti`, `/percorsi-di-pietre/<percorso>`…) portano alle pagine nuove.
 - [x] Corretti i testi copiati per errore dal vecchio sito: "Sentiero Val di Preone" mostrava il testo di Melarias, "Sentiero Spaia" quello del Monte Pura.
 
 **Pagina "Proposte" sul sito (`#proposte`, link nel piè di pagina):** nove idee, ciascuna con cos'è, perché serve, cosa serve per realizzarla e un esempio dimostrativo da provare: caccia alle pietre (gioco a tappe con passaporto), audioguide, escursioni con guida, schede "adatto a…", segnala un problema, mappa reale con "dove sono", itinerari di più giorni, webcam, statistiche senza cookie.
@@ -78,6 +80,7 @@ _Dicembre 2026. Confronto con siti turistici di realtà simili: Trentino, Alto A
 - **Modulo contatti** collegato davvero alla casella del Comune.
 - **Loghi dei partner** in buona risoluzione.
 - **Foto 360** da rifare (vedi `FOTO-360.md`).
+- Al passaggio di dominio: **non togliere la cartella `go/`** (è il link dei QR) e rigenerare le pagine con `BASE=https://visitasocchieve.it/ node tools/build_pages.js`.
 - Dominio definitivo (visitasocchieve.it) e statistiche di visita rispettose della privacy, per capire cosa usano davvero i visitatori.
 
 ## 3. Cosa consiglierei di fare per primo

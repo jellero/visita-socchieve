@@ -59,3 +59,29 @@ ${body}
 fs.writeFileSync(path.join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u, p]) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod><priority>${p}</priority></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(root, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${BASE}sitemap.xml\n`);
 console.log('pagine percorsi:', urls.length - 1);
+
+/* Indirizzi da non perdere:
+   - /go è il link dei QR code già stampati lungo i percorsi di Allerta i Sensi: deve restare per sempre.
+   - gli indirizzi del vecchio sito (Drupal) portano alle pagine nuove, così link salvati e Google non finiscono su errori. */
+const redirect = (rel, target, canon) => {
+  const dir = path.join(root, ...rel.split('/')); fs.mkdirSync(dir, { recursive: true });
+  const up = '../'.repeat(rel.split('/').length);
+  fs.writeFileSync(path.join(dir, 'index.html'), `<!doctype html>
+<html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visita Socchieve</title>
+<link rel="canonical" href="${canon}">
+<meta http-equiv="refresh" content="0; url=${up}${target}">
+<script>location.replace('${up}${target}')</script>
+<p style="font:17px system-ui;padding:24px"><a href="${up}${target}">Visita Socchieve →</a></p>
+</html>
+`);
+};
+redirect('go', '#go', `${BASE}go/`);
+const OLD = { homepage: '#home', territorio: '#territorio', storia: '#storia', 'servizi-turistici': '#ospitalita', 'percorsi-di-pietre': '#sentieri', contatti: '#info' };
+for (const [p, h] of Object.entries(OLD)) redirect(p, h, BASE);
+let nOld = 0;
+for (const [id, S] of Object.entries(ST)) {
+  const m = /visitasocchieve\.it\/(percorsi-di-pietre\/[^/?#]+)/.exec(S.src || ''); if (!m) continue;
+  redirect(m[1], `#sentiero-${id}`, `${BASE}percorsi/${id}/`); nOld++;
+}
+console.log('reindirizzamenti: /go, ' + Object.keys(OLD).length + ' pagine, ' + nOld + ' percorsi del vecchio sito');

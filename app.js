@@ -675,6 +675,56 @@ function propClick(e) {
   return false;
 }
 
+/* ---------- /go: arrivo dai QR lungo i percorsi di Allerta i Sensi (indirizzo già stampato, da non cambiare) ----------
+   Coordinate da OpenStreetMap (ind = posizione indicativa). Da verificare sul posto prima della produzione. */
+const GOP = [
+  { id: 'forca', n: 'Forca di Pani', q: 1139, ll: [46.43916, 12.81247], img: 'risorsa-2.jpg', tr: 'pani',
+    t: { it: 'Una delle postazioni di difesa partigiane durante la battaglia di Pani (17–20 novembre 1944). Oggi è la partenza dei sentieri per la Conca di Pani (CAI 221) e per Casera Chiarzò (CAI 235).', en: 'One of the partisan defence positions during the battle of Pani (17–20 November 1944). Today it is the start of the paths to the Pani basin (CAI 221) and Casera Chiarzò (CAI 235).', de: 'Eine der Verteidigungsstellungen der Partisanen in der Schlacht von Pani (17.–20. November 1944). Heute Ausgangspunkt der Wege ins Becken von Pani (CAI 221) und zur Casera Chiarzò (CAI 235).' } },
+  { id: 'stali', n: 'Stali Grant', q: 1036, ll: [46.44548, 12.82033], ind: true, img: 'stavoli-grant.jpg', tr: 'pani',
+    t: { it: 'Il punto prestabilito di ripiegamento dei partigiani da Forca di Pani. Qui, dal 17 al 20 novembre 1944, circa 150 partigiani del Battaglione Friuli resistettero a circa 4.000 soldati tedeschi e cosacchi.', en: 'The partisans\' agreed fallback point from Forca di Pani. Here, from 17 to 20 November 1944, about 150 partisans of the Friuli Battalion held out against some 4,000 German and Cossack troops.', de: 'Der vereinbarte Rückzugspunkt der Partisanen von der Forca di Pani. Hier hielten vom 17. bis 20. November 1944 rund 150 Partisanen des Bataillons Friuli etwa 4.000 deutschen und kosakischen Soldaten stand.' } },
+  { id: 'cul', n: 'Cul di Pani', ll: [46.44466, 12.82959], img: 'pani/conca-panorama.jpg', tr: 'pani',
+    t: { it: 'Postazione partigiana n. 3, comandata da "Lupo", sul fronte opposto della conca.', en: 'Partisan position no. 3, commanded by "Lupo", on the far side of the basin.', de: 'Partisanenstellung Nr. 3, befehligt von „Lupo“, auf der gegenüberliegenden Seite des Beckens.' } },
+  { id: 'chiarzo', n: 'Casera Chiarzò', q: 1393, ll: [46.45221, 12.81039], img: 'fine-abetaia.jpg', tr: 'chiarzo',
+    t: { it: 'Punto di ripiegamento dei partigiani durante la battaglia, colpita e distrutta dalle truppe cosacche nel marzo 1945. Oggi è un ricovero del Comune di Socchieve con focolare in pietra e tavolo esterno.', en: 'Partisan fallback point during the battle, hit and destroyed by Cossack troops in March 1945. Today it is a shelter owned by the Municipality of Socchieve, with a stone hearth and an outdoor table.', de: 'Rückzugspunkt der Partisanen in der Schlacht, im März 1945 von kosakischen Truppen zerstört. Heute eine Schutzhütte der Gemeinde Socchieve mit steinerner Feuerstelle und Tisch im Freien.' } },
+  { id: 'congregazione', n: 'Stavoli della Congregazione', q: 1070, ll: [46.43608, 12.82073], img: 'pani/stavolo-basso-summer.jpg', tr: 'nolia',
+    t: { it: 'Tre stavoli lasciati nel 1836 da Giacomo Taddio alla Congregazione di carità di Ampezzo. Il progetto ne prevede il recupero: lo stavolo basso per incontri e ricovero escursionisti, quelli alti per l\'ospitalità. Anche qui passò la battaglia del 1944.', en: 'Three haybarns left in 1836 by Giacomo Taddio to the Congregation of Charity of Ampezzo. The project plans to restore them: the lower one for meetings and as a hikers\' shelter, the upper ones for accommodation. The 1944 battle also passed through here.', de: 'Drei Heustadel, 1836 von Giacomo Taddio der Wohltätigkeits-Kongregation von Ampezzo vermacht. Das Projekt sieht ihre Sanierung vor: der untere für Treffen und als Wandererunterstand, die oberen für Gäste. Auch hier verlief die Schlacht von 1944.' } },
+  { id: 'nolia', n: 'Stavoli Nolia', ll: [46.43046, 12.82224], img: 'discesa-agli-stavoli-nolia.jpg', tr: 'nolia',
+    t: { it: 'Stavoli sul versante del Monte Nolia, lungo l\'anello che da Feltrone porta alla Conca di Pani e scende verso Voltois.', en: 'Haybarns on the slope of Monte Nolia, on the loop from Feltrone to the Pani basin and down towards Voltois.', de: 'Heustadel am Hang des Monte Nolia, an der Runde von Feltrone ins Becken von Pani und hinab nach Voltois.' } },
+  { id: 'avedrugno', n: 'Malga Avedrugno', ll: [46.4589, 12.82177], img: 'pani/stavolo-storico.jpg',
+    t: { it: 'Sede della "scuola quadri" della brigata Garibaldi Carnia, bruciata nel marzo 1945.', en: 'Seat of the "cadre school" of the Garibaldi Carnia brigade, burned in March 1945.', de: 'Sitz der „Kaderschule“ der Brigade Garibaldi Carnia, im März 1945 niedergebrannt.' } },
+  { id: 'valdie', n: 'Stavoli Valdie', ll: [46.44184, 12.85019], ind: true, img: 'pani/stavoli-pani-2.jpg',
+    t: { it: 'Qui cosacchi e partigiani si scontrarono all\'alba del 19 novembre 1944. Dagli stavoli di Valdie parte anche uno dei circuiti previsti dal progetto.', en: 'Cossacks and partisans clashed here at dawn on 19 November 1944. One of the circuits planned by the project also starts from the Valdie haybarns.', de: 'Hier stießen am Morgen des 19. November 1944 Kosaken und Partisanen aufeinander. Von den Stadeln von Valdie geht auch eine der geplanten Runden aus.' } },
+  { id: 'sorantri', n: 'Monte Sorantri', q: 896, ll: [46.44106, 12.86316], img: 'pani/vista-da-pani.jpg',
+    t: { it: 'Ai margini della conca, un insediamento d\'altura frequentato almeno dall\'VIII secolo a.C. e, dal III secolo a.C., un luogo di culto celtico.', en: 'At the edge of the basin, a hilltop settlement used since at least the 8th century BC and, from the 3rd century BC, a Celtic place of worship.', de: 'Am Rand des Beckens eine Höhensiedlung, genutzt mindestens seit dem 8. Jh. v. Chr., und ab dem 3. Jh. v. Chr. eine keltische Kultstätte.' } }
+];
+const GON = [['Ruvis Blances', { it: 'postazione n. 2, comandata da "Torello"', en: 'position no. 2, commanded by "Torello"', de: 'Stellung Nr. 2, befehligt von „Torello“' }], ['Stavolo Cervias', { it: 'postazione n. 4 e sede della brigata Osoppo; punto di raccolta per la ritirata', en: 'position no. 4 and Osoppo brigade headquarters; rallying point for the retreat', de: 'Stellung Nr. 4 und Sitz der Brigade Osoppo; Sammelpunkt für den Rückzug' }]];
+const GX = {
+  it: { kick: 'Allerta i Sensi · Conca di Pani', h: 'Sei lungo i percorsi', p: 'Attiva la posizione del telefono: ti mostriamo il luogo più vicino e la sua storia. La posizione resta sul tuo telefono e non viene inviata a nessuno.', btn: 'Mostra cosa c\'è qui', wait: 'Cerco la tua posizione…', here: 'Sei qui', near: 'Il luogo più vicino', far: 'Non sei nella Conca di Pani: ecco i luoghi del progetto.', denied: 'Posizione non disponibile: scegli il luogo dall\'elenco.', all: 'Tutti i luoghi', away: 'a', nopos: 'posizione da rilevare', ind: 'posizione indicativa', trail: 'Il percorso', more: 'Il progetto Allerta i Sensi', soon: 'Altri contenuti audio e foto 360 per ogni luogo sono in preparazione.' },
+  en: { kick: 'Allerta i Sensi · Pani basin', h: 'You are on the trails', p: 'Turn on your phone\'s location and we will show you the nearest place and its story. Your position stays on your phone and is not sent to anyone.', btn: 'Show me what is here', wait: 'Finding your position…', here: 'You are here', near: 'Nearest place', far: 'You are not in the Pani basin: here are the project places.', denied: 'Location not available: choose a place from the list.', all: 'All places', away: '', nopos: 'position to be surveyed', ind: 'approximate position', trail: 'The trail', more: 'The Allerta i Sensi project', soon: 'Audio stories and 360° photos for each place are in preparation.' },
+  de: { kick: 'Allerta i Sensi · Becken von Pani', h: 'Sie sind auf den Wegen', p: 'Aktivieren Sie den Standort Ihres Telefons: Wir zeigen Ihnen den nächsten Ort und seine Geschichte. Ihr Standort bleibt auf Ihrem Telefon und wird nicht übertragen.', btn: 'Zeigen, was hier ist', wait: 'Standort wird gesucht…', here: 'Sie sind hier', near: 'Nächster Ort', far: 'Sie sind nicht im Becken von Pani: hier die Orte des Projekts.', denied: 'Standort nicht verfügbar: wählen Sie einen Ort aus der Liste.', all: 'Alle Orte', away: '', nopos: 'Position noch zu erfassen', ind: 'ungefähre Position', trail: 'Der Weg', more: 'Das Projekt Allerta i Sensi', soon: 'Audio und 360°-Fotos für jeden Ort sind in Vorbereitung.' }
+};
+const G = k => (GX[L] || GX.it)[k];
+const distM = (a, b) => { const R = 6371e3, r = Math.PI / 180, dLa = (b[0] - a[0]) * r, dLo = (b[1] - a[1]) * r, x = Math.sin(dLa / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dLo / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(x)); };
+const fmtD = m => m < 1000 ? Math.round(m / 10) * 10 + ' m' : (m / 1000).toFixed(1).replace('.', L === 'en' ? '.' : ',') + ' km';
+const goCard = (p, d, lab) => `<article class="gocard box">${lab ? `<span class="tag ${lab === G('here') ? 'g' : ''}">${esc(lab)}${d != null ? ' · ' + fmtD(d) : ''}</span>` : ''}<img src="img/${p.img}" alt=""><h3>${esc(p.n)}${p.q ? ` <small>${p.q} m</small>` : ''}</h3><p>${esc(T(p.t))}</p><div class="row">${p.tr ? `<a class="btn sm" href="#sentiero-${p.tr}">${esc(G('trail'))} →</a>` : ''}<a class="btn sm" href="#pani">${esc(G('more'))} →</a></div>${p.ind ? `<p class="small muted">${esc(G('ind'))}</p>` : ''}</article>`;
+const goList = (pos) => { const L2 = GOP.map(p => ({ p, d: pos ? distM(pos, p.ll) : null })); if (pos) L2.sort((a, b) => a.d - b.d); return `<ul class="golist">${L2.map(x => `<li><button data-gop="${x.p.id}"><b>${esc(x.p.n)}</b><span>${x.d != null ? fmtD(x.d) : (x.p.q ? x.p.q + ' m' : '')}</span></button></li>`).join('')}${GON.map(g => `<li><span class="gon"><b>${esc(g[0])}</b><small>${esc(T(g[1]))} · ${esc(G('nopos'))}</small></span></li>`).join('')}</ul>`; };
+V.go = () => `<section class="band goband" style="padding-top:110px"><div class="wrap narrow" style="text-align:center"><span class="kick">${esc(G('kick'))}</span><h1 class="ttl">${esc(G('h'))}</h1><p class="lead" style="margin:16px auto 22px">${esc(G('p'))}</p><button class="btn f" id="gobtn">📍 ${esc(G('btn'))}</button><p class="small muted" id="gomsg" aria-live="polite" style="margin-top:12px"></p></div>
+  <div class="wrap narrow"><div id="gores"></div><h2 class="goh">${esc(G('all'))}</h2><div id="golist">${goList(null)}</div><p class="note" style="margin-top:24px">${esc(G('soon'))}</p></div></section>` + footer();
+function initGo() {
+  const show = pos => {
+    const s = GOP.map(p => ({ p, d: distM(pos, p.ll) })).sort((a, b) => a.d - b.d), n = s[0];
+    $('#gores').innerHTML = n.d < 400 ? goCard(n.p, n.d, G('here')) : n.d < 4000 ? goCard(n.p, n.d, G('near')) : `<p class="note">${esc(G('far'))}</p>`;
+    $('#golist').innerHTML = goList(pos); $('#gomsg').textContent = '';
+    $('#gores').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  $('#gobtn').onclick = () => {
+    if (!navigator.geolocation) { $('#gomsg').textContent = G('denied'); return; }
+    $('#gomsg').textContent = G('wait');
+    navigator.geolocation.getCurrentPosition(p => show([p.coords.latitude, p.coords.longitude]), () => { $('#gomsg').textContent = G('denied'); }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
+  };
+  $('#golist').onclick = e => { const b = e.target.closest('[data-gop]'); if (!b) return; const p = GOP.find(x => x.id === b.dataset.gop); $('#gores').innerHTML = goCard(p, null, ''); $('#gores').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+}
+
 /* ---------- privacy e accessibilità (bozze da validare con il Comune) ---------- */
 const legalPage = (kick, title, body) => `<section class="band" style="padding-top:120px"><div class="wrap narrow legal"><span class="kick">${esc(kick)}</span><h1 class="ttl" style="margin-bottom:22px">${esc(title)}</h1>${L !== 'it' ? '<p class="note">Text available in Italian only.</p>' : ''}<p class="note">Bozza preparata per la demo: il testo definitivo va validato dal Comune di Socchieve e dal suo Responsabile della protezione dei dati.</p>${body}</div></section>` + footer();
 V.privacy = () => legalPage('Informativa', N('privacy'), `
@@ -861,6 +911,7 @@ function route() {
     if (h === 'admin') drawAdmin();
     if (h === 'home') { slider(); loadWx(); }
     if (h === 'proposte') initProposte();
+    if (h === 'go') initGo();
     if (h === 'pani' && ['en', 'de'].includes(L)) loadStoryLang(() => { if (curView === 'pani') trPage('pani'); });
     if (!scrollTo && !trailId) window.scrollTo(0, 0);
   }
