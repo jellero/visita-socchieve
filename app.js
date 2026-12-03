@@ -113,7 +113,7 @@ function footer() {
   <div><h4>${esc(U('trails'))}</h4><p><a href="#sentieri">${esc(U('allTrails'))}</a><br><a href="#territorio">${esc(U('terr'))}</a><br><a href="#storia">${esc(U('culture'))}</a><br><a href="#progetto">${esc(U('project'))}</a><br><a href="#pani">${esc(U('pani'))}</a></p></div>
   <div><h4>${esc(U('services'))}</h4><p><a href="#servizi">112 · ${esc(U('emergency'))}</a><br><a href="#ospitalita">${esc(U('stay'))}</a><br><a href="#eventi">${esc(U('events'))}</a><br><a href="#media">${esc(U('media'))}</a></p></div>
   <div><h4>${esc(U('info'))}</h4><p>Comune di Socchieve<br><a href="tel:+39043380080">tel. +39 0433 80080</a><br><a href="http://www.comune.socchieve.ud.it/">comune.socchieve.ud.it</a></p></div>
-  </div><div class="bot"><span>© Comune di Socchieve · ${esc(U('demoNote'))}</span><span><a href="#admin">${esc(U('admin'))}</a> · <a href="#totem-T01">${esc(U('totem'))} T01</a> · <a href="#privacy">${esc(N('privacy'))}</a> · <a href="#accessibilita">${esc(N('a11y'))}</a></span></div></div></footer>`;
+  </div><div class="bot"><span>© Comune di Socchieve · ${esc(U('demoNote'))}</span><span><a href="#admin">${esc(U('admin'))}</a> · <a href="#totem-T01">${esc(U('totem'))} T01</a> · <a href="#proposte">Proposte</a> · <a href="#privacy">${esc(N('privacy'))}</a> · <a href="#accessibilita">${esc(N('a11y'))}</a></span></div></div></footer>`;
 }
 
 /* ---------- viste pubbliche ---------- */
@@ -567,6 +567,114 @@ function totem(id) {
 
 /* ---------- BACKOFFICE ---------- */
 let A = { tab: 'dash', edit: null, sel: new Set(), page: 0, per: 48, q: '', album: 'all', type: 'all', cur: null, confirm: null };
+/* ---------- pagina Proposte: idee con esempio funzionante, cos'è e cosa serve ---------- */
+const PROP = [];
+const propSec = (i, p) => `<section class="band ${i % 2 ? '' : 'paper'} prop" id="p-${p.id}"><div class="wrap split" style="align-items:start">
+  <div><span class="kick">Proposta ${i + 1} · ${esc(p.k)}</span><h2>${esc(p.t)}</h2>
+    <h3 class="ph3">Cos'è</h3><p>${p.what}</p>
+    <h3 class="ph3">Perché serve</h3><p>${p.why}</p>
+    <h3 class="ph3">Cosa serve per realizzarlo</h3><ul class="plist2">${p.needs.map(n => `<li>${n}</li>`).join('')}</ul>
+    ${p.ref ? `<p class="small muted">Esempi simili: ${p.ref}</p>` : ''}</div>
+  <div class="pdemo"><span class="tag">Esempio dimostrativo</span>${p.demo()}</div></div></section>`;
+
+/* 1. caccia alle pietre: domande con risposte prese dai testi del sito */
+const QUIZ = [
+  { img: 'sentiero-pieve-di-castoia-e-stavolo-gerin.jpg', place: 'Tappa 1 · Pieve di Castoia', q: 'A chi è dedicata la pieve sul colle tra Nonta e Socchieve?', a: ['San Martino', 'Santa Maria Annunziata', 'San Giovanni Battista'], ok: 1, info: 'La pieve di Santa Maria Annunziata domina tutto il medio corso del Tagliamento.' },
+  { img: 'chiesa-san-martino.jpg', place: 'Tappa 2 · Chiesetta di San Martino', q: 'Quale pittore nato a Socchieve ha affrescato la chiesetta?', a: ['Gian Francesco da Tolmezzo', 'Marco Davanzo', 'Giovanni Marinelli'], ok: 0, info: 'Gian Francesco da Tolmezzo (Socchieve 1450 – Tolmezzo 1511), artista del Rinascimento friulano.' },
+  { img: 'arrivo-a-viaso.jpg', place: 'Tappa 3 · Viaso', q: 'Di che materiale sono le terrazze tradizionali che si vedono a Viaso?', a: ['Pietra', 'Ferro', 'Legno'], ok: 2, info: 'I balconi in legno sono una delle immagini più tipiche di Viaso.' }
+];
+let qz = { i: 0, done: [] };
+const quizHtml = () => {
+  const stamps = `<div class="stamps">${QUIZ.map((x, i) => `<span class="${qz.done[i] ? 'on' : ''}" title="${esc(x.place)}">${qz.done[i] ? '✓' : i + 1}</span>`).join('')}</div>`;
+  if (qz.i >= QUIZ.length) return `<div class="box quiz">${stamps}<h3>Passaporto completato!</h3><p>Nel progetto reale qui comparirebbe il codice da mostrare per ritirare il ricordo della caccia (per esempio un timbro o una cartolina in un esercizio del paese).</p><button class="btn sm" data-qreset>Ricomincia</button></div>`;
+  const x = QUIZ[qz.i];
+  return `<div class="box quiz">${stamps}<img src="img/${x.img}" alt=""><span class="kick">${esc(x.place)}</span><p><b>${esc(x.q)}</b></p><div class="qa">${x.a.map((a, j) => `<button class="btn sm" data-qa="${j}">${esc(a)}</button>`).join('')}</div><p class="qmsg small" aria-live="polite"></p></div>`;
+};
+PROP.push({ id: 'caccia', k: 'Famiglie e scuole', t: 'Caccia alle pietre', demo: () => `<div id="quiz">${quizHtml()}</div>`,
+  what: 'Un gioco a tappe per famiglie e classi: in ogni tappa del paese si trova un indizio (cartello o QR), si risponde a una domanda sul luogo e si guadagna un timbro sul passaporto digitale. Alla fine si ritira un piccolo ricordo.',
+  why: 'Le famiglie cercano attività per i bambini, e il gioco fa scoprire chiese, borghi e storie che altrimenti si attraversano senza fermarsi. Funziona anche come evento annuale.',
+  needs: ['6–8 tappe scelte con Comune, Pro Loco o scuola, raggiungibili a piedi in circa un\'ora e mezza.', 'Domande e indizi verificati da chi conosce i luoghi (le tre dell\'esempio vengono dai testi già presenti sul sito).', 'Un cartello o un QR per tappa (il QR si può generare dal backoffice, come per i totem).', 'Un esercizio o l\'ufficio turistico che consegni il ricordo, e un piccolo budget per i premi.', 'Lato sito: le domande si caricano dal backoffice; il passaporto resta sul telefono, senza registrazione.'],
+  ref: 'la "Caccia ai Tesori Arancioni" del Touring Club (sei tappe, passaporto da timbrare).' });
+
+/* 2. audioguide: voce sintetica del browser per la demo, testi veri dei percorsi */
+const AUD = [['Pieve di Castoia', 'castoia', 0], ['Conca di Pani', 'pani', 0], ['Stali Grant e la battaglia di Pani', 'pani', 2], ['Casera Chiarzò', 'chiarzo', 3]];
+const audText = (id, si) => { const S = storyIn(id); return [S.s[si].h, ...S.s[si].b.filter(b => b.p && !/^scarica/i.test(b.p)).map(b => b.p), ...S.s[si].b.filter(b => b.box).map(b => b.box.h + '. ' + b.box.p)].join('. '); };
+PROP.push({ id: 'audio', k: 'Sul sentiero e al totem', t: 'Audioguide brevi', demo: () => `<div class="box"><label for="audsel">Scegli un luogo</label><select id="audsel">${AUD.map((a, i) => `<option value="${i}">${esc(a[0])}</option>`).join('')}</select><div class="row" style="margin-top:14px"><button class="btn sm f" id="audplay">▶ Ascolta</button><button class="btn sm" id="audstop">■ Ferma</button></div><p class="small muted" style="margin-top:12px">Nella demo legge il testo del sito con la voce sintetica del telefono, nella lingua scelta in alto (dove c'è la traduzione). Nel progetto reale: registrazioni con voci del posto.</p></div>`,
+  what: 'Racconti audio di 2–3 minuti per i luoghi principali, da ascoltare camminando, al totem o da casa. Si avviano dalla scheda del percorso o inquadrando un QR sul posto.',
+  why: 'Sul sentiero leggere lunghi testi sul telefono è scomodo; l\'audio lascia gli occhi sul paesaggio ed è accessibile anche a chi vede poco. Una voce locale, anche in friulano, rende il racconto unico.',
+  needs: ['Testi brevi adattati per l\'ascolto (si parte dai racconti già sul sito).', 'Registrazione con voci del posto in italiano, friulano e possibilmente inglese e tedesco; liberatorie per le voci.', 'File audio leggeri (MP3), caricabili dal backoffice e salvati anche per l\'uso offline.', 'QR sul posto o sui totem che aprono direttamente il racconto.'] });
+
+/* 3. esperienze con guida */
+const EXP = [['Sulle tracce della battaglia di Pani', 'pani/cippo-progetto.jpg', 'Da Forca di Pani allo Stali Grant, i luoghi del novembre 1944 raccontati sul posto.', 'circa 3 ore · facile'], ['Le pievi e gli affreschi', 'chiesa-san-martino.jpg', 'Pieve di Castoia e chiesetta di San Martino con gli affreschi di Gian Francesco da Tolmezzo.', 'circa 2 ore · facile'], ['Gli stavoli della Congregazione', 'pani/stavolo-escursionisti.jpg', 'Il paesaggio dei prati alti, la vita negli stavoli, il progetto di recupero.', 'mezza giornata · media']];
+PROP.push({ id: 'esperienze', k: 'Prenotabili', t: 'Escursioni con guida', demo: () => `<div class="expl">${EXP.map((e, i) => `<div class="card"><img src="img/${e[1]}" alt=""><div style="padding:16px"><h3 style="font-size:22px">${esc(e[0])}</h3><p>${esc(e[2])}</p><p class="small"><b>${esc(e[3])}</b> · data e prezzo da definire</p><button class="btn sm" data-exp="${i}">Richiedi informazioni</button></div></div>`).join('')}</div>`,
+  what: 'Una pagina "Esperienze" con uscite accompagnate a date fisse o su richiesta: storia della battaglia di Pani, pievi e affreschi, paesaggio degli stavoli. Ogni esperienza ha durata, difficoltà, prezzo e un modulo di richiesta.',
+  why: 'Molti visitatori preferiscono essere accompagnati, soprattutto su temi storici. È anche un\'occasione di lavoro per guide e realtà del territorio.',
+  needs: ['Guide abilitate (guide naturalistiche o accompagnatori di media montagna) o associazioni disponibili.', 'Calendario, prezzi, numero minimo di partecipanti e regole in caso di maltempo.', 'Copertura assicurativa a carico di chi organizza.', 'Chi risponde alle richieste (ufficio turistico o guida); in seguito, se serve, pagamento online.'],
+  ref: 'Visit Zoncolan (escursioni tematiche con guida), Silent Alps in Alta Carnia, Sauris (cinetrekking).' });
+
+/* 4. schede pratiche */
+PROP.push({ id: 'schede', k: 'Informazioni pratiche', t: 'Schede "adatto a…"', demo: () => `<div class="box"><span class="kick">Anello della Piana di Melarias</span><ul class="facts">${[['✓', 'Parcheggio alla partenza', 'centro di Lungis o davanti alla chiesetta'], ['✓', 'Punto pic-nic', 'circa a metà strada verso Viaso'], ['✓', 'Ombra', 'al ritorno, su strada sterrata alberata'], ['?', 'Passeggino', 'da verificare sul posto'], ['?', 'Cani', 'da verificare'], ['?', 'Fontane', 'da verificare'], ['?', 'Stagione consigliata', 'da indicare']].map(f => `<li class="${f[0] === '✓' ? 'y' : 'n'}"><b>${f[0]}</b><span>${esc(f[1])}<small>${esc(f[2])}</small></span></li>`).join('')}</ul><p class="small muted">Le voci con ✓ vengono dal testo del percorso; quelle con ? andrebbero compilate dopo un sopralluogo.</p></div>`,
+  what: 'Una scheda di poche voci per ogni sentiero: parcheggio, pic-nic, ombra, fontane, passeggino, cani, stagione consigliata, punti di ristoro. Le stesse voci diventano filtri nell\'elenco dei sentieri ("con passeggino", "cani ammessi"…).',
+  why: 'Sono le domande più frequenti di famiglie e di chi viaggia con il cane, e oggi la risposta è nascosta nei testi lunghi o manca del tutto.',
+  needs: ['Un sopralluogo per sentiero con una scheda di 10 voci (CAI, Pro Loco o volontari).', 'I campi corrispondenti nel backoffice: compilare una scheda richiede pochi minuti.', 'Un aggiornamento all\'anno, insieme allo stato dei sentieri.'] });
+
+/* 5. segnalazioni */
+let reps = LS.get('vs-reports', []);
+PROP.push({ id: 'segnala', k: 'Partecipazione', t: 'Segnala un problema sul sentiero', demo: () => `<form class="box" id="repform"><div class="f2"><div><label for="rpt">Sentiero</label><select id="rpt">${VS.trails.map(t => `<option>${esc(t.n)}</option>`).join('')}</select></div><div><label for="rpc">Problema</label><select id="rpc"><option>Albero caduto</option><option>Segnaletica mancante o rovinata</option><option>Frana o tratto pericoloso</option><option>Rifiuti</option><option>Altro</option></select></div></div><div style="margin-top:12px"><label for="rpd">Descrizione</label><textarea id="rpd" required placeholder="Es. dopo il ponticello il sentiero è interrotto"></textarea></div><div class="row" style="margin-top:12px"><button type="button" class="btn sm" id="rpgeo">📍 Aggiungi la mia posizione</button><span class="small muted" id="rppos"></span></div><button class="btn sm f" style="margin-top:12px">Invia segnalazione</button><div id="replist"></div></form>`,
+  what: 'Un modulo semplice, anche dal sentiero, per segnalare alberi caduti, segnaletica rovinata, frane o rifiuti, con la posizione GPS e una foto. Le segnalazioni arrivano nel backoffice e chi gestisce i sentieri può aggiornare lo stato.',
+  why: 'Gli escursionisti vedono i problemi prima di tutti. Raccogliere le segnalazioni in un posto solo aiuta la manutenzione e tiene aggiornato il semaforo dello stato dei sentieri.',
+  needs: ['Chi riceve e gestisce le segnalazioni (ufficio tecnico, CAI o volontari) e in quanto tempo risponde.', 'Collegamento al backoffice e alla casella del Comune; protezione antispam.', 'Informativa privacy (posizione e foto sono dati personali se identificano qualcuno).'] });
+
+/* 6. mappa reale */
+PROP.push({ id: 'mappa', k: 'Orientarsi', t: 'Mappa reale con "dove sono"', demo: () => `<div class="box" style="padding:0;overflow:hidden"><iframe title="Mappa OpenStreetMap di Socchieve" loading="lazy" style="width:100%;height:320px;border:0;display:block" src="https://www.openstreetmap.org/export/embed.html?bbox=12.74%2C46.36%2C12.92%2C46.46&amp;layer=mapnik"></iframe><div style="padding:16px"><p class="small">Mappa OpenStreetMap della zona. Nel progetto reale sopra la mappa compaiono la traccia del percorso e il punto blu della propria posizione.</p><a class="btn sm" href="https://hiking.waymarkedtrails.org/#?map=13/46.405/12.83" target="_blank" rel="noopener">Vedi i sentieri CAI già mappati →</a></div></div>`,
+  what: 'Accanto alla mappa illustrata, una mappa vera con la traccia del sentiero e la propria posizione GPS ("dove sono?"), utilizzabile anche senza rete se salvata prima di partire.',
+  why: 'La mappa illustrata è bella per raccontare, ma sul terreno serve sapere dove si è e quanto manca. È la funzione per cui oggi molti usano app esterne.',
+  needs: ['La traccia GPX di ogni percorso: registrata sul posto o presa dalla rete CAI su OpenStreetMap e verificata.', 'Una libreria di mappe gratuita (Leaflet) con le mappe di OpenStreetMap: nessun costo di licenza.', 'Il salvataggio offline delle mappe della zona del percorso (già pronto per foto e testi).'] });
+
+/* 7. itinerario di più giorni */
+const DAYS = [['Giorno 1 · Pievi e borghi', 'castoia', 'Pieve di Castoia, chiesetta di San Martino e il guado sul Lumiei. Pomeriggio tra le frazioni.'], ['Giorno 2 · La Conca di Pani', 'pani', 'Giro della Conca di Pani e, per chi è allenato, la salita a Casera Chiarzò.'], ['Giorno 3 · Ampezzo e i suoi boschi', 'ampezzo', 'Anello naturalistico di Ampezzo e visita al Museo geologico di Palazzo Unfer.']];
+PROP.push({ id: 'itinerario', k: 'Restare di più', t: 'Itinerari di più giorni', demo: () => `<div class="box"><span class="kick">Tre giorni lenti tra Socchieve e la Conca di Pani</span><ol class="days3">${DAYS.map(d => `<li><b>${esc(d[0])}</b><p>${esc(d[2])}</p><a class="more" href="#sentiero-${d[1]}">Il percorso →</a></li>`).join('')}</ol><p class="small"><a href="#ospitalita">Dove dormire e mangiare →</a></p></div>`,
+  what: 'Proposte pronte di 2–3 giorni che combinano percorsi, visite, dove dormire e dove mangiare, scaricabili o stampabili.',
+  why: 'Chi trova un programma già fatto resta più notti. È anche il formato che usano i portali regionali e le agenzie.',
+  needs: ['Accordi con strutture e ristoratori (orari, aperture stagionali, eventuali offerte).', 'Verifica degli orari di musei e chiese (es. Castoia su prenotazione o in estate).', 'Collaborazione con PromoTurismoFVG e i comuni vicini per proposte comuni.'] });
+
+/* 8. webcam */
+PROP.push({ id: 'webcam', k: 'Prima di partire', t: 'Webcam "com\'è adesso"', demo: () => `<figure class="box" style="padding:0"><img src="img/panorama-stali-grant.jpg" alt="" style="width:100%"><figcaption style="padding:12px 16px" class="small"><b>Immagine d'esempio, non in diretta.</b> Nel progetto reale: foto aggiornata ogni 10–15 minuti, con data e ora.</figcaption></figure>`,
+  what: 'Una o due webcam panoramiche (per esempio verso la Conca di Pani o sulla valle) con l\'immagine aggiornata sul sito, accanto al meteo.',
+  why: 'Prima di salire in quota si vuole vedere se c\'è nebbia, neve o sole. È una delle pagine più visitate dei siti turistici di montagna.',
+  needs: ['Un punto con corrente e connessione (edificio pubblico, rifugio, stavolo recuperato).', 'Webcam da esterno e manutenzione periodica.', 'Inquadratura sul paesaggio senza persone riconoscibili (privacy).'],
+  ref: 'Alto Adige e Alpe di Siusi (sezioni meteo e webcam).' });
+
+/* 9. statistiche */
+PROP.push({ id: 'statistiche', k: 'Capire cosa funziona', t: 'Statistiche di visita senza cookie', demo: () => `<div class="box"><span class="kick">Esempio di riepilogo mensile</span><table class="stt"><tr><th>Pagina</th><th>Visite</th></tr><tr><td>Giro della Conca di Pani</td><td>— </td></tr><tr><td>Anello della Piana di Melarias</td><td>—</td></tr><tr><td>Meteo / Home</td><td>—</td></tr></table><p class="small muted">Nessun numero inventato: i valori compaiono solo quando lo strumento è attivo.</p></div>`,
+  what: 'Un conteggio anonimo delle pagine visitate, dei percorsi più letti, delle lingue e dei PDF scaricati, senza cookie e senza profilare nessuno.',
+  why: 'Sapere quali sentieri interessano di più aiuta a decidere dove investire (segnaletica, manutenzione, traduzioni) e a rendicontare i progetti finanziati.',
+  needs: ['Uno strumento rispettoso della privacy (per esempio Matomo installato sul server del Comune, o un servizio europeo senza cookie).', 'Una riga nell\'informativa privacy.', 'Un riepilogo nel backoffice.'] });
+
+V.proposte = () => pageHero('pani/vista-prati.jpg', 'Idee per il futuro', 'Proposte', 'Proposte') +
+  `<section class="band paper"><div class="wrap">${intro('Cosa si potrebbe aggiungere', 'Nove idee con un esempio da provare', 'Ogni proposta spiega cos\'è, perché serve e cosa occorre per realizzarla. Gli esempi funzionano ma sono dimostrativi: nessun dato è inventato, e dove manca un\'informazione è scritto.')}
+  ${L !== 'it' ? '<p class="note" style="max-width:760px;margin:20px auto 0">This page is a working document for the Municipality and is available in Italian only.</p>' : ''}
+  <div class="ptoc">${PROP.map((p, i) => `<a href="#proposte" data-pgo="p-${p.id}"><b>${i + 1}</b>${esc(p.t)}</a>`).join('')}</div></div></section>
+  ${PROP.map((p, i) => propSec(i, p)).join('')}` + footer();
+
+function initProposte() {
+  qz = { i: 0, done: [] };
+  const draw = () => { const l = $('#replist'); if (l) l.innerHTML = reps.length ? `<p class="small" style="margin-top:14px"><b>Inviate da questo browser (demo):</b></p><ul class="small">${reps.slice(-3).reverse().map(r => `<li>${esc(r.d)} · ${esc(r.t)} · ${esc(r.c)}${r.pos ? ' · 📍' : ''}</li>`).join('')}</ul>` : ''; };
+  draw();
+  let pos = null;
+  const f = $('#repform'); if (f) f.onsubmit = e => { e.preventDefault(); reps.push({ t: $('#rpt').value, c: $('#rpc').value, txt: $('#rpd').value.trim(), pos, d: new Date().toISOString().slice(0, 10) }); LS.set('vs-reports', reps); f.reset(); pos = null; $('#rppos').textContent = ''; toast('Segnalazione registrata nella demo: in produzione arriva al backoffice'); draw(); };
+  const g = $('#rpgeo'); if (g) g.onclick = () => { if (!navigator.geolocation) { $('#rppos').textContent = 'Posizione non disponibile su questo dispositivo'; return; } $('#rppos').textContent = 'Cerco la posizione…'; navigator.geolocation.getCurrentPosition(p => { pos = [+p.coords.latitude.toFixed(5), +p.coords.longitude.toFixed(5)]; $('#rppos').textContent = `Posizione aggiunta (±${Math.round(p.coords.accuracy)} m)`; }, () => { $('#rppos').textContent = 'Posizione non concessa'; }, { timeout: 10000 }); };
+  const play = $('#audplay'); if (play) play.onclick = () => { if (!('speechSynthesis' in window)) { toast('Questo browser non supporta la lettura vocale'); return; } speechSynthesis.cancel(); const a = AUD[+$('#audsel').value], u = new SpeechSynthesisUtterance(audText(a[1], a[2])); u.lang = { it: 'it-IT', en: 'en-GB', de: 'de-DE' }[L] || 'it-IT'; u.rate = .95; speechSynthesis.speak(u); };
+  const stop = $('#audstop'); if (stop) stop.onclick = () => window.speechSynthesis && speechSynthesis.cancel();
+}
+function propClick(e) {
+  const go = e.target.closest('[data-pgo]'); if (go) { e.preventDefault(); const el = document.getElementById(go.dataset.pgo); if (el) el.scrollIntoView({ behavior: 'smooth' }); return true; }
+  const qa = e.target.closest('[data-qa]'); if (qa) { const x = QUIZ[qz.i], ok = +qa.dataset.qa === x.ok, m = $('#quiz .qmsg'); if (ok) { qz.done[qz.i] = true; m.textContent = '✓ Giusto! ' + x.info; $$('#quiz [data-qa]').forEach(b => b.disabled = true); setTimeout(() => { qz.i++; $('#quiz').innerHTML = quizHtml(); }, 1800); } else { m.textContent = 'Non proprio: riprova, l\'indizio è sul posto.'; qa.disabled = true; } return true; }
+  if (e.target.closest('[data-qreset]')) { qz = { i: 0, done: [] }; $('#quiz').innerHTML = quizHtml(); return true; }
+  const ex = e.target.closest('[data-exp]'); if (ex) { const x = EXP[+ex.dataset.exp]; modal(`<div style="padding:28px"><span class="tag">Esempio dimostrativo</span><h3 style="margin:12px 0">${esc(x[0])}</h3><p>${esc(x[2])}</p><form id="expform"><div class="f2"><div><label for="xn">Nome</label><input id="xn" required></div><div><label for="xe">Email</label><input id="xe" type="email" required></div><div><label for="xp">Persone</label><input id="xp" type="number" min="1" value="2"></div><div><label for="xd">Data preferita</label><input id="xd" type="date"></div></div><button class="btn f" style="margin-top:14px">Invia richiesta</button></form></div>`); const fm = $('#expform'); if (fm) fm.onsubmit = ev => { ev.preventDefault(); closeModal(); toast('Richiesta registrata nella demo: in produzione arriva alla guida o all\'ufficio turistico'); }; return true; }
+  return false;
+}
+
 /* ---------- privacy e accessibilità (bozze da validare con il Comune) ---------- */
 const legalPage = (kick, title, body) => `<section class="band" style="padding-top:120px"><div class="wrap narrow legal"><span class="kick">${esc(kick)}</span><h1 class="ttl" style="margin-bottom:22px">${esc(title)}</h1>${L !== 'it' ? '<p class="note">Text available in Italian only.</p>' : ''}<p class="note">Bozza preparata per la demo: il testo definitivo va validato dal Comune di Socchieve e dal suo Responsabile della protezione dei dati.</p>${body}</div></section>` + footer();
 V.privacy = () => legalPage('Informativa', N('privacy'), `
@@ -603,7 +711,7 @@ AD.statoAfter = () => { $('#amain').onclick = e => { const b = e.target.closest(
 AD.dash = () => {
   const imgs = media.filter(x => x.type === 'img').length, vids = media.filter(x => x.type === 'video').length;
   return `<h2 style="margin-bottom:16px">Pannello</h2><div class="kpis"><div><b>${imgs}</b>foto</div><div><b>${vids}</b>video</div><div><b>${numbers.length}</b>numeri utili</div><div><b>${VS.trails.length}</b>sentieri · ${VS.trails.filter(t => t.upd).length} da completare</div><div><b>${totems.filter(t => t.st === 'online').length}/${totems.length}</b>totem online</div><div><b>${events.filter(e => new Date(e.d) >= TODAY).length}</b>eventi in arrivo</div></div>
-  <div class="panel" style="margin-top:18px"><h3>Da fare</h3><ul><li>${VS.trails.filter(t => t.upd).length} sentieri "in aggiornamento": caricare traccia GPX, testo e foto.</li><li>${VS.trails.filter(t => t.est && !t.upd).length} sentieri con dati tecnici stimati: validare con GPX.</li><li>Traduzione in friulano dei testi lunghi (vedi Lingue).</li><li>Totem T04 Forca di Pani offline da ${'3'} giorni.</li></ul></div>
+  <div class="panel" style="margin-top:18px"><h3>Da fare</h3><ul><li>${VS.trails.filter(t => t.upd).length} sentieri "in aggiornamento": caricare traccia GPX, testo e foto.</li><li>${VS.trails.filter(t => t.est && !t.upd).length} sentieri con dati tecnici stimati: validare con GPX.</li><li>Traduzione in friulano dei testi lunghi (vedi Lingue).</li><li>Nove proposte con esempio da valutare: <a href="#proposte">pagina Proposte</a>.</li><li>Totem T04 Forca di Pani offline da ${'3'} giorni.</li></ul></div>
   <p class="note">Le modifiche di questa demo restano solo in questo browser. <button class="btn sm" id="areset">Ripristina dati demo</button></p>`;
 };
 AD.dashAfter = () => { $('#areset').onclick = () => { try { ['vs-numbers', 'vs-media', 'vs-events', 'vs-totems', 'vs-ticker'].forEach(k => localStorage.removeItem(k)); } catch (e) {} numbers = VS.numbers; media = seedMedia(); events = VS.events; totems = VS.totems; toast('Dati demo ripristinati'); drawAdmin(); }; };
@@ -752,6 +860,7 @@ function route() {
     if (h === 'media') drawMedia();
     if (h === 'admin') drawAdmin();
     if (h === 'home') { slider(); loadWx(); }
+    if (h === 'proposte') initProposte();
     if (h === 'pani' && ['en', 'de'].includes(L)) loadStoryLang(() => { if (curView === 'pani') trPage('pani'); });
     if (!scrollTo && !trailId) window.scrollTo(0, 0);
   }
@@ -762,6 +871,7 @@ function route() {
 }
 window.addEventListener('hashchange', route);
 document.addEventListener('click', e => {
+  if (curView === 'proposte' && propClick(e)) return;
   const sb = e.target.closest('[data-strip]'); if (sb) { const st = $('#strip'); st.scrollBy({ left: +sb.dataset.strip * st.clientWidth * .8, behavior: 'smooth' }); return; }
   const lg = e.target.closest('[data-lang]'); if (lg) { setLang(lg.dataset.lang); return; }
   const ofb = e.target.closest('[data-off]'); if (ofb) { saveOffline(ofb.dataset.off, ofb); return; }

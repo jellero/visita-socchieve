@@ -16,6 +16,8 @@ _Dicembre 2026. Confronto con siti turistici di realtà simili: Trentino, Alto A
 - [x] Racconti dei percorsi e pagina Conca di Pani in inglese e tedesco (`stories.en.js`, `stories.de.js`; sorgenti in `tools/i18n/`).
 - [x] Corretti i testi copiati per errore dal vecchio sito: "Sentiero Val di Preone" mostrava il testo di Melarias, "Sentiero Spaia" quello del Monte Pura.
 
+**Pagina "Proposte" sul sito (`#proposte`, link nel piè di pagina):** nove idee, ciascuna con cos'è, perché serve, cosa serve per realizzarla e un esempio dimostrativo da provare: caccia alle pietre (gioco a tappe con passaporto), audioguide, escursioni con guida, schede "adatto a…", segnala un problema, mappa reale con "dove sono", itinerari di più giorni, webcam, statistiche senza cookie.
+
 **Resta da fare (servono dati o persone):**
 - [ ] Tracce GPX vere (da registrare sul posto o da validare da CAI/OSM).
 - [ ] Friulano dei testi lunghi; revisione delle traduzioni da un madrelingua.
