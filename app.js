@@ -102,7 +102,7 @@ const dtag = d => `<span class="tag ${d === 'EE' ? 'r' : d === 'E' ? 'y' : 'g'}"
 const excerpt = (s, n) => s.length > n ? s.slice(0, n).replace(/\s\S*$/, '') + '…' : s;
 function trailCard(t) {
   const st = t.upd ? `<span>${esc(U('inUpdate'))}</span>` : `<span><small>${esc(U('dist'))}</small>${t.km} km</span><span><small>${esc(U('gain'))}</small>${t.est ? '≈' : ''}${t.gain} m</span><span><small>${esc(U('time'))}</small>${t.h}</span><span><small>${esc(U('diff'))}</small>${t.d}</span>`;
-  return `<a class="tcard" href="#sentiero-${t.id}" data-hover="${t.id}"><div class="ph"><img loading="lazy" src="img/${t.img}" alt=""><span class="tcom">${esc(t.com)}</span><div class="tstats">${st}</div></div><div class="tb"><div class="row">${wm(t)}<span class="small muted">${esc(t.from)}</span></div><h3>${esc(t.n)}</h3><p>${esc(excerpt(T(t.t), 130))}</p><span class="more">${esc(U('discover'))} →</span></div></a>`;
+  return `<a class="tcard" href="#sentiero-${t.id}" data-hover="${t.id}"><div class="ph"><img loading="lazy" src="img/${t.img}" alt=""><span class="tcom">${esc(t.com)}</span><div class="tstats">${st}</div></div><div class="tb"><div class="row">${wm(t)}<span class="small muted">${esc(t.from)}</span>${tstatus[t.id] && ST[tstatus[t.id].s] ? `<span class="sdot ${ST[tstatus[t.id].s][0]}" title="${esc(N('status'))}: ${esc(N(ST[tstatus[t.id].s][1]))}"></span>` : ''}</div><h3>${esc(t.n)}</h3><p>${esc(excerpt(T(t.t), 130))}</p><span class="more">${esc(U('discover'))} →</span></div></a>`;
 }
 function pageHero(img, kick, title, crumb) { return `<section class="phero"><img src="img/${img}" alt=""><div><span class="kick">${esc(kick)}</span><h1>${esc(title)}</h1><p class="crumb">${esc(U('home'))} · ${esc(crumb || title)}</p></div></section>`; }
 function intro(kick, title, lead) { return `<div class="narrow"><div class="vline"></div><span class="kick">${esc(kick)}</span><h2 class="ttl">${esc(title)}</h2>${lead ? `<p class="lead" style="margin-top:18px">${esc(lead)}</p>` : ''}</div>`; }
@@ -113,7 +113,7 @@ function footer() {
   <div><h4>${esc(U('trails'))}</h4><p><a href="#sentieri">${esc(U('allTrails'))}</a><br><a href="#territorio">${esc(U('terr'))}</a><br><a href="#storia">${esc(U('culture'))}</a><br><a href="#progetto">${esc(U('project'))}</a><br><a href="#pani">${esc(U('pani'))}</a></p></div>
   <div><h4>${esc(U('services'))}</h4><p><a href="#servizi">112 · ${esc(U('emergency'))}</a><br><a href="#ospitalita">${esc(U('stay'))}</a><br><a href="#eventi">${esc(U('events'))}</a><br><a href="#media">${esc(U('media'))}</a></p></div>
   <div><h4>${esc(U('info'))}</h4><p>Comune di Socchieve<br><a href="tel:+39043380080">tel. +39 0433 80080</a><br><a href="http://www.comune.socchieve.ud.it/">comune.socchieve.ud.it</a></p></div>
-  </div><div class="bot"><span>© Comune di Socchieve · ${esc(U('demoNote'))}</span><span><a href="#admin">${esc(U('admin'))}</a> · <a href="#totem-T01">${esc(U('totem'))} T01</a> · Privacy · Accessibilità</span></div></div></footer>`;
+  </div><div class="bot"><span>© Comune di Socchieve · ${esc(U('demoNote'))}</span><span><a href="#admin">${esc(U('admin'))}</a> · <a href="#totem-T01">${esc(U('totem'))} T01</a> · <a href="#privacy">${esc(N('privacy'))}</a> · <a href="#accessibilita">${esc(N('a11y'))}</a></span></div></div></footer>`;
 }
 
 /* ---------- viste pubbliche ---------- */
@@ -124,7 +124,6 @@ V.home = () => {
   const feat = ['pani', 'melarias', 'castoia', 'chiarzo'].map(trail);
   const pics = media.filter(m => m.on && m.type === 'img').slice(0, 12);
   const nature = [['panorama-stali-grant.jpg', 'Stali Grant', 'Conca di Pani'], ['abetaia.jpg', 'L\'abetaia', 'Casera Chiarzò'], ['amariana.jpg', 'Il monte Amariana', 'da Feltrone'], ['guado-lumiei.jpg', 'Il guado sul Lumiei', 'Socchieve'], ['lago-nonta.jpg', 'Il "lago" di Nonta', 'Nonta'], ['prima-cascatella.jpg', 'Le cascate dell\'Arzino', 'Preone'], ['punto-osservazione-biotopo-1.jpg', 'La torbiera', 'Cima Corso'], ['fiore.jpg', 'Fioriture', 'Lungis']];
-  const wx = { it:['Sereno', 'Domani', 'Ven', 'Sab'], en:['Clear', 'Tomorrow', 'Fri', 'Sat'], de:['Heiter', 'Morgen', 'Fr', 'Sa'], fur:['Seren', 'Doman', 'Vin', 'Sab'] }[L];
   return `<section class="slider" id="slider">${SLIDES.map((s, i) => `<div class="slide${i ? '' : ' on'}"><img src="img/${s[0]}" alt="${esc(s[1])}" ${i ? 'loading="lazy"' : ''}></div>`).join('')}
   <div class="scenter"><span class="kick">${esc(U('welcome'))}</span><h1>Socchieve</h1><p>${esc(U('heroSub'))}</p><div class="row" style="justify-content:center;margin-top:30px"><a class="btn w" href="#sentieri">${esc(U('ctaTrails'))}</a><a class="btn f" href="#mappa">${esc(U('ctaMap'))}</a></div></div>
   <div class="scue"></div><div class="sbar"><button class="sarrow" id="sprev" aria-label="${esc(U('prev'))}">←</button><button class="sarrow" id="snext" aria-label="${esc(U('next'))}">→</button><span class="cap" id="scap">${esc(SLIDES[0][1])}</span><span class="cnt" id="scnt">01 / 0${SLIDES.length}</span></div></section>
@@ -145,7 +144,7 @@ V.home = () => {
   <section class="qband band"><img loading="lazy" src="img/panoramica_viaso.jpg" alt=""><div class="wrap"><blockquote>“${esc(U('quote'))}”</blockquote><cite>${esc(U('quoteBy'))}</cite></div></section>
 
   <section class="band paper"><div class="wrap">${intro(U('usefulK'), U('info'), '')}<div class="tri" style="margin-top:50px">
-  <div class="box wx"><h3>${I.sun}${esc(U('wxT'))}</h3><p class="small" style="margin:0;opacity:.85">Socchieve · 420 m</p><div class="deg">6°</div><p style="margin:0">${esc(wx[0])} · min −1° · max 9°</p><div class="days"><div>${esc(wx[1])}<b>8°</b></div><div>${esc(wx[2])}<b>5°</b></div><div>${esc(wx[3])}<b>7°</b></div></div><p class="small" style="margin:14px 0 0;opacity:.7">${esc(U('wxSample'))}</p></div>
+  ${wxBox()}
   <div class="box"><h3>${I.phone}${esc(U('services'))}</h3><ul class="nl">${numbers.filter(n => n.on).map(n => `<li class="${n.cat === 'emergenza' ? 'em' : ''}"><span>${esc(n.n)}</span><a href="tel:${n.ph.replace(/[^\d+]/g, '')}">${esc(n.ph)}</a></li>`).join('')}</ul><p style="margin-top:16px"><a class="btn sm" href="#servizi">${esc(U('services'))}</a></p></div>
   <div class="box"><h3>${I.cal}${esc(U('nextEv'))}</h3>${up.slice(0, 3).map(evRow).join('')}<p style="margin-top:16px"><a class="btn sm" href="#eventi">${esc(U('events'))}</a></p></div></div></div></section>
 
@@ -160,15 +159,15 @@ V.territorio = () => pageHero('dalungisversomediis.jpg', U('know'), U('terr')) +
   `<section class="band paper"><div class="wrap">${intro(U('villK'), U('villages8'), 'Socchieve si caratterizza per piccoli nuclei abitati distribuiti nella vallata, dove si incontrano il Lumiei e il Tagliamento, il re dei fiumi alpini. Sul versante al sole, attorno alle "taviele" (i campi coltivati), sorgono Lungis, Viaso, Dilignidis e Feltrone; a fondovalle, sulla via attiva sin dai tempi dei Romani, Socchieve, Nonta, Mediis e Priuso, l\'unico oltre il Tagliamento.')}<div class="mapbox" style="margin-top:50px">${mapSVG({ totems: false })}</div>${legend()}</div></section>` +
   VS.villages.map((v, i) => { const pois = VS.poi.filter(p => p.v === v.n), tr = VS.trails.filter(t => t.from.includes(v.n)); return `<section class="band ${i % 2 ? 'paper' : ''}" id="frazione-${v.id}"><div class="wrap split vblock"><img loading="lazy" src="img/${v.img}" alt="${v.n}" style="order:${i % 2}"><div><span class="vnum">0${i + 1}</span><span class="kick">${v.alt} m s.l.m.</span><h2>${v.n}</h2><p class="lead" style="margin:0 0 18px;color:var(--ink)">${esc(T(v.t))}</p>${pois.map(p => `<p class="small"><b>${esc(p.n)}</b> · ${esc(p.s)}</p>`).join('')}${tr.length ? `<div class="row" style="margin-top:14px">${tr.map(t => `<a class="chip" href="#sentiero-${t.id}">${wm(t)} ${esc(t.n)}</a>`).join('')}</div>` : ''}</div></div></section>`; }).join('') + footer();
 
-let tf = { com: 'all', d: 'all', q: '' };
+let tf = { com: 'all', d: 'all', h: 'all', q: '' };
 V.sentieri = () => pageHero('panorama-stali-grant.jpg', U('featK'), U('trails')) + `<section class="band paper"><div class="wrap">${intro('18 ' + U('sTrails'), U('allTrails'), 'I 18 itinerari dei "Percorsi di pietre" tra Ampezzo, Preone e Socchieve, che il progetto Aghis Limpidis e Mons di Pâs collega ai sentieri storici tra i borghi. Ogni percorso ha scheda, foto, mappa interattiva e PDF.')}
   <div class="mapbox" id="tmap" style="margin-top:50px">${mapSVG()}</div>${legend()}</div></section>
-  <section class="band" style="padding-top:50px"><div class="wrap"><div class="fbar" id="tfilters">${['all', 'Socchieve', 'Ampezzo', 'Preone'].map(c => `<button class="chip" data-com="${c}" aria-pressed="${tf.com === c}">${c === 'all' ? esc(U('filterAll')) : c}</button>`).join('')}<span style="width:14px"></span>${['all', 'T', 'E', 'EE'].map(d => `<button class="chip" data-d="${d}" aria-pressed="${tf.d === d}">${d === 'all' ? esc(U('diff')) : d + ' · ' + esc(U('difficulty')[d])}</button>`).join('')}<input id="tq" type="search" placeholder="${esc(U('search'))}" value="${esc(tf.q)}" style="max-width:240px;margin-left:auto"></div><p class="small muted" id="tcount"></p><div class="tcards" id="tlist"></div></div></section>` + footer();
+  <section class="band" style="padding-top:50px"><div class="wrap"><div class="fbar" id="tfilters">${['all', 'Socchieve', 'Ampezzo', 'Preone'].map(c => `<button class="chip" data-com="${c}" aria-pressed="${tf.com === c}">${c === 'all' ? esc(U('filterAll')) : c}</button>`).join('')}<span style="width:14px"></span>${['all', 'T', 'E', 'EE'].map(d => `<button class="chip" data-d="${d}" aria-pressed="${tf.d === d}">${d === 'all' ? esc(U('diff')) : d + ' · ' + esc(U('difficulty')[d])}</button>`).join('')}<span style="width:14px"></span>${['all', 'd1', 'd2', 'd3'].map(k => `<button class="chip" data-h="${k}" aria-pressed="${tf.h === k}">${esc(k === 'all' ? N('dur') : N(k))}</button>`).join('')}<input id="tq" type="search" placeholder="${esc(U('search'))}" value="${esc(tf.q)}" style="max-width:240px;margin-left:auto"></div><p class="small muted" id="tcount"></p><div class="tcards" id="tlist"></div></div></section>` + footer();
 function drawTrails() {
   const q = tf.q.toLowerCase();
-  const list = VS.trails.filter(t => (tf.com === 'all' || t.com === tf.com) && (tf.d === 'all' || t.d === tf.d) && (!q || (t.n + ' ' + T(t.t) + ' ' + t.from).toLowerCase().includes(q)));
+  const list = VS.trails.filter(t => (tf.com === 'all' || t.com === tf.com) && (tf.d === 'all' || t.d === tf.d) && durOk(t, tf.h) && (!q || (t.n + ' ' + T(t.t) + ' ' + t.from).toLowerCase().includes(q)));
   $('#tlist').innerHTML = list.map(trailCard).join('') || `<div class="empty"><p>${esc(U('noTrails'))}</p><button class="btn sm" id="treset">${esc(U('resetFilters'))}</button></div>`;
-  const rb = $('#treset'); if (rb) rb.onclick = () => { tf.com = 'all'; tf.d = 'all'; tf.q = ''; $('#app').dataset.ln = ''; route(); const f = $('#tfilters'); if (f) f.scrollIntoView({ block: 'start' }); };
+  const rb = $('#treset'); if (rb) rb.onclick = () => { tf.com = 'all'; tf.d = 'all'; tf.h = 'all'; tf.q = ''; $('#app').dataset.ln = ''; route(); const f = $('#tfilters'); if (f) f.scrollIntoView({ block: 'start' }); };
   $('#tcount').textContent = list.length + ' ' + U('results');
   $('#tmap').innerHTML = mapSVG({ trails: list });
 }
@@ -193,7 +192,7 @@ V.progetto = () => pageHero('sentiero-pieve-di-castoia-e-stavolo-gerin.jpg', 'Ac
 /* Conca di Pani: progetto di paesaggio "Allerta i sensi" (2018) */
 const PANI_DOC = 'docs/allerta-i-sensi-relazione-pani-2018.pdf';
 const pfig = (f, cap, cls = '') => `<figure class="pfig ${cls}"><img loading="lazy" src="img/pani/${f}" alt="${esc(cap)}" data-simg="img/pani/${f}"><figcaption>${esc(cap)}</figcaption></figure>`;
-V.pani = () => pageHero('pani/conca-panorama.jpg', 'Col Gentile · Carnia 1944', 'Allerta i sensi', 'Conca di Pani') +
+V.pani = () => pageHero('pani/conca-panorama.jpg', 'Col Gentile · Carnia 1944', 'Allerta i sensi', U('pani')) +
   `<section class="band paper"><div class="wrap">${intro('Progetto di paesaggio · 2018', 'La Conca di Pani', 'Rigenerazione dei paesaggi di alta quota sul Col Gentile: storie di luoghi, persone e natura tra Pani e gli Stavoli della Congregazione. Cinque Comuni insieme, con Socchieve capofila, per un turismo lento e rispettoso.')}
   <div class="stats4"><div><b>5</b><span>Comuni</span></div><div><b>~1000 m</b><span>quota della conca</span></div><div><b>18,9 km</b><span>sentieri da recuperare</span></div><div><b>1944</b><span>la battaglia di Pani</span></div></div>
   <p class="small muted" style="text-align:center;margin-top:22px">Socchieve (capofila) · Ampezzo · Enemonzo · Ovaro · Raveo — finanziato dalla Regione FVG (L.R. 25/2016, art. 5)</p></div></section>
@@ -297,6 +296,68 @@ function openTrail(id) {
 }
 
 /* ---------- Percorsi di pietre: racconto interattivo con mappa SVG allo scroll ---------- */
+/* ---------- funzioni pratiche: partenza, stato, meteo, offline ---------- */
+const NX = {
+  it: { go: 'Portami alla partenza', status: 'Stato del sentiero', stOk: 'Percorribile', stWarn: 'Attenzione', stClosed: 'Chiuso', stNone: 'Stato non ancora segnalato: informati prima di partire.', checked: 'controllato il', save: 'Salva per l\'uso offline', saving: 'Salvataggio…', saved: 'Salvato: consultabile anche senza rete', savedP: 'Salvato in parte: alcune foto non sono state scaricate', dur: 'durata', d1: 'fino a 1h30', d2: '1h30–3h', d3: 'oltre 3h', wxLoad: 'Carico il meteo…', wxErr: 'Meteo non disponibile ora.', wxSrc: 'Dati Open-Meteo · previsioni ufficiali e bollettino montagna', high: 'In quota · Conca di Pani 1100 m', now: 'adesso', today: 'Oggi', wind: 'vento', proj: 'Scopri il progetto', privacy: 'Privacy', a11y: 'Accessibilità', offlineK: 'Offline', install: 'Aggiungi alla schermata Home' },
+  en: { go: 'Take me to the start', status: 'Trail status', stOk: 'Open', stWarn: 'Caution', stClosed: 'Closed', stNone: 'No status reported yet: check before you set off.', checked: 'checked on', save: 'Save for offline use', saving: 'Saving…', saved: 'Saved: available without signal', savedP: 'Partly saved: some photos could not be downloaded', dur: 'duration', d1: 'up to 1h30', d2: '1h30–3h', d3: 'over 3h', wxLoad: 'Loading weather…', wxErr: 'Weather not available right now.', wxSrc: 'Open-Meteo data · official forecast and mountain bulletin', high: 'Up high · Pani basin 1100 m', now: 'now', today: 'Today', wind: 'wind', proj: 'Discover the project', privacy: 'Privacy', a11y: 'Accessibility', offlineK: 'Offline', install: 'Add to Home screen' },
+  de: { go: 'Zum Startpunkt navigieren', status: 'Wegzustand', stOk: 'Begehbar', stWarn: 'Achtung', stClosed: 'Gesperrt', stNone: 'Noch kein Zustand gemeldet: vor dem Aufbruch informieren.', checked: 'geprüft am', save: 'Offline speichern', saving: 'Wird gespeichert…', saved: 'Gespeichert: auch ohne Netz verfügbar', savedP: 'Teilweise gespeichert: einige Fotos fehlen', dur: 'Dauer', d1: 'bis 1h30', d2: '1h30–3h', d3: 'über 3h', wxLoad: 'Wetter wird geladen…', wxErr: 'Wetter derzeit nicht verfügbar.', wxSrc: 'Daten Open-Meteo · offizielle Vorhersage und Bergwetter', high: 'In der Höhe · Becken von Pani 1100 m', now: 'jetzt', today: 'Heute', wind: 'Wind', proj: 'Zum Projekt', privacy: 'Datenschutz', a11y: 'Barrierefreiheit', offlineK: 'Offline', install: 'Zum Startbildschirm' },
+  fur: { go: 'Puartimi ae partence', status: 'Stât dal troi', stOk: 'Praticabil', stWarn: 'Atenzion', stClosed: 'Sierât', d1: 'fin a 1h30', d2: '1h30–3h', d3: 'plui di 3h', today: 'Vuê' }
+};
+const N = k => (NX[L] && NX[L][k] !== undefined) ? NX[L][k] : NX.it[k];
+let tstatus = LS.get('vs-tstatus', {});
+const startPlace = t => t.from && t.from !== '—' ? t.from.replace(/\s*\(.*?\)/, '') : '';
+const dirUrl = t => { const p = startPlace(t); return p ? 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(`${p}, ${t.com} UD, Italia`) : ''; };
+const goBtn = (t, cls = '') => dirUrl(t) ? `<a class="btn sm ${cls}" href="${esc(dirUrl(t))}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" style="vertical-align:-2px;margin-right:8px"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>${esc(N('go'))}</a>` : '';
+const ST = { ok: ['g', 'stOk'], warn: ['y', 'stWarn'], closed: ['r', 'stClosed'] };
+const fmtDay = d => new Date(d + 'T12:00').toLocaleDateString(L === 'fur' ? 'it' : L, { day: 'numeric', month: 'long', year: 'numeric' });
+function statusBox(t) {
+  const s = tstatus[t.id];
+  if (!s || !ST[s.s]) return `<p class="tstat none"><b>${esc(N('status'))}</b> · ${esc(N('stNone'))}</p>`;
+  return `<p class="tstat ${ST[s.s][0]}"><b><i></i>${esc(N('status'))}: ${esc(N(ST[s.s][1]))}</b>${s.note ? ` · ${esc(s.note)}` : ''}<span class="small"> · ${esc(N('checked'))} ${esc(fmtDay(s.d))}</span></p>`;
+}
+const mins = h => { const m = /(\d+)h(?:\s*(\d+))?/.exec(h || ''); return m ? +m[1] * 60 + (+m[2] || 0) : (/^(\d+)\s*min/.exec(h || '') ? +RegExp.$1 : 0); };
+const durOk = (t, k) => { if (k === 'all') return true; const m = mins(t.h); if (!m) return false; return k === 'd1' ? m <= 90 : k === 'd2' ? m > 90 && m <= 180 : m > 180; };
+
+/* meteo reale (Open-Meteo, senza chiave). Coordinate: Socchieve capoluogo e Conca di Pani */
+const WMO = { it: [[0, 'Sereno'], [2, 'Poco nuvoloso'], [3, 'Coperto'], [48, 'Nebbia'], [57, 'Pioviggine'], [67, 'Pioggia'], [77, 'Neve'], [82, 'Rovesci'], [86, 'Rovesci di neve'], [99, 'Temporale']], en: [[0, 'Clear'], [2, 'Partly cloudy'], [3, 'Overcast'], [48, 'Fog'], [57, 'Drizzle'], [67, 'Rain'], [77, 'Snow'], [82, 'Showers'], [86, 'Snow showers'], [99, 'Thunderstorm']], de: [[0, 'Heiter'], [2, 'Leicht bewölkt'], [3, 'Bedeckt'], [48, 'Nebel'], [57, 'Niesel'], [67, 'Regen'], [77, 'Schnee'], [82, 'Schauer'], [86, 'Schneeschauer'], [99, 'Gewitter']] };
+const wmo = c => { const t = WMO[L] || WMO.it; return (t.find(x => c <= x[0]) || t[t.length - 1])[1]; };
+let wxCache = null;
+async function loadWx() {
+  const box = $('#wx'); if (!box) return;
+  try {
+    if (!wxCache) {
+      const q = 'https://api.open-meteo.com/v1/forecast?latitude=46.398,46.445&longitude=12.849,12.820&current=temperature_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Europe%2FRome&forecast_days=4';
+      const r = await fetch(q); if (!r.ok) throw 0; wxCache = await r.json();
+    }
+    const [lo, hi] = wxCache, c = lo.current, d = lo.daily, loc = L === 'fur' ? 'it' : L;
+    const day = (s, i) => i === 0 ? N('today') : new Date(s + 'T12:00').toLocaleDateString(loc, { weekday: 'short' });
+    if (!box.isConnected) return;
+    box.innerHTML = `<h3>${I.sun}${esc(U('wxT'))}</h3><p class="small" style="margin:0;opacity:.85">Socchieve · 420 m · ${esc(N('now'))}</p><div class="deg">${Math.round(c.temperature_2m)}°</div><p style="margin:0">${esc(wmo(c.weather_code))} · min ${Math.round(d.temperature_2m_min[0])}° · max ${Math.round(d.temperature_2m_max[0])}° · ${esc(N('wind'))} ${Math.round(c.wind_speed_10m)} km/h</p>
+      <div class="days">${d.time.slice(1, 4).map((s, i) => `<div title="${esc(wmo(d.weather_code[i + 1]))}">${esc(day(s, i + 1))}<b>${Math.round(d.temperature_2m_min[i + 1])}° / ${Math.round(d.temperature_2m_max[i + 1])}°</b></div>`).join('')}</div>
+      <p class="small" style="margin:14px 0 0">${esc(N('high'))}: <b>${Math.round(hi.current.temperature_2m)}°</b> · ${esc(wmo(hi.current.weather_code))}</p>
+      <p class="small" style="margin:6px 0 0;opacity:.75">${esc(N('wxSrc'))}: <a href="https://www.meteo.fvg.it/" target="_blank" rel="noopener">OSMER FVG</a></p>`;
+  } catch (e) { if (box.isConnected) box.innerHTML = `<h3>${I.sun}${esc(U('wxT'))}</h3><p>${esc(N('wxErr'))}</p><p class="small"><a href="https://www.meteo.fvg.it/" target="_blank" rel="noopener">OSMER FVG →</a></p>`; }
+}
+const wxBox = () => `<div class="box wx" id="wx"><h3>${I.sun}${esc(U('wxT'))}</h3><p class="small">${esc(N('wxLoad'))}</p></div>`;
+
+/* offline: salva nella cache del browser mappa, foto e PDF del percorso */
+async function saveOffline(id, btn) {
+  if (!('caches' in window)) return;
+  const S = VS_STORIES[id], t = trail(id);
+  const urls = [S.svg, 'img/' + t.img, ...S.s.flatMap(s => s.b.filter(x => x.img).map(x => 'img/' + x.img))];
+  if (S.pdf) urls.push(S.pdf);
+  btn.disabled = true; btn.textContent = N('saving');
+  const c = await caches.open('vs-runtime'); let ok = 0;
+  await Promise.all([...new Set(urls)].map(u => c.add(u).then(() => ok++, () => {})));
+  const all = ok === new Set(urls).size;
+  btn.textContent = all ? '✓ ' + N('saved') : N('savedP'); btn.disabled = !!all;
+  LS.set('vs-off-' + id, all ? 1 : 0);
+}
+if ('serviceWorker' in navigator && location.protocol !== 'file:') addEventListener('load', () => {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+  if ('caches' in window) caches.open('vs-core').then(c => c.addAll(['./', ...[...document.scripts].map(s => s.getAttribute('src')).filter(s => s && !/^https?:/.test(s))])).catch(() => {});
+});
+
 const SX = {
   it: { stage: 'Tappa', of: 'di', start: 'Partenza', end: 'Arrivo', back: 'Tutti i percorsi', overview: 'Il percorso completo', scroll: 'Scorri per percorrere il sentiero', v360: 'Foto a 360°', itOnly: '', other: 'Altri percorsi', orig: 'Mappa disegnata per i Percorsi di pietre', loading: 'Caricamento mappa…', pdf: 'Scheda PDF', print: 'Stampa' },
   en: { stage: 'Stage', of: 'of', start: 'Start', end: 'Finish', back: 'All trails', overview: 'The whole route', scroll: 'Scroll to walk the trail', v360: '360° photo', itOnly: 'Trail description available in Italian.', other: 'More trails', orig: 'Map drawn for the Percorsi di pietre', loading: 'Loading map…', pdf: 'PDF sheet', print: 'Print' },
@@ -306,26 +367,49 @@ const SX = {
 const SU = k => (SX[L] || SX.it)[k] || SX.it[k];
 const VISITED = '#da5f06';
 
+/* traduzioni dei racconti: stories.<lingua>.js caricato solo quando serve */
+const VER = ((document.querySelector('script[src*="app.js"]') || {}).src || '').split('v=')[1] || '';
+const storyTr = id => ((window.VS_STORIES_I18N || {})[L] || {})[id];
+function loadStoryLang(cb) {
+  if (!['en', 'de'].includes(L) || (window.VS_STORIES_I18N || {})[L]) return cb();
+  const sc = document.createElement('script'); sc.src = `stories.${L}.js?v=${VER}`; sc.onload = sc.onerror = () => cb(); document.head.appendChild(sc);
+}
+function trPage(name) {
+  const D = ((window.VS_PAGES_I18N || {})[L] || {})[name]; if (!D) return;
+  const keys = Object.keys(D).filter(k => k[0] !== '@').sort((a, b) => b.length - a.length);
+  const pick = s => { const t = s.trim(); if (!t) return null; const k = keys.find(k => t.startsWith(k)); return k ? s.replace(t, D[k]) : null; };
+  const secs = [...$$('#app > section')].slice(0, -1); // il footer è già tradotto
+  secs.forEach(sec => {
+    const w = document.createTreeWalker(sec, NodeFilter.SHOW_TEXT); let n; const todo = [];
+    while ((n = w.nextNode())) if (!n.parentElement.closest('.tcard')) todo.push(n);
+    todo.forEach(n => { const v = pick(n.nodeValue); if (v !== null) n.nodeValue = v; });
+    sec.querySelectorAll('[aria-label],[alt],[title]').forEach(e => ['aria-label', 'alt', 'title'].forEach(a => { const v = e.getAttribute(a); if (v && D['@' + v]) e.setAttribute(a, D['@' + v]); else if (v) { const k = keys.find(k => v.startsWith(k)); if (k) e.setAttribute(a, D[k]); } }));
+  });
+}
+function storyIn(id) {
+  const S = VS_STORIES[id], tr = storyTr(id); if (!tr) return S;
+  return { ...S, s: S.s.map((st, i) => { const ts = tr.s[i] || { b: [] }; return { ...st, h: ts.h ?? st.h, b: st.b.map((b, j) => { const tb = ts.b[j] || {}; return b.p !== undefined && tb.p !== undefined ? { ...b, p: tb.p } : b.img && tb.alt !== undefined ? { ...b, alt: tb.alt } : b.box && tb.box ? { ...b, box: { ...b.box, ...tb.box } } : b; }) }; }) };
+}
 function storyPage(id) {
-  const t = trail(id), S = VS_STORIES[id], n = S.s.length;
-  const blocks = b => b.filter(x => !x.v360 && !x.iframe && !(x.p && /^scarica la mappa/i.test(x.p))).map(x => x.box ? `<aside class="sbox"><span class="kick">${esc(x.box.k || 'Allerta i sensi')}</span><h4>${esc(x.box.h)}</h4><p>${esc(x.box.p)}</p>${x.box.link ? `<a class="more" href="${esc(x.box.link)}">${esc(x.box.lt || 'Scopri il progetto')} →</a>` : ''}</aside>` : x.p ? `<p>${esc(x.p)}</p>`
+  const t = trail(id), S = storyIn(id), n = S.s.length;
+  const blocks = b => b.filter(x => !x.v360 && !x.iframe && !(x.p && /^scarica la mappa/i.test(x.p))).map(x => x.box ? `<aside class="sbox"><span class="kick">${esc(x.box.k || 'Allerta i sensi')}</span><h4>${esc(x.box.h)}</h4><p>${esc(x.box.p)}</p>${x.box.link ? `<a class="more" href="${esc(x.box.link)}">${esc(x.box.lt || N('proj'))} →</a>` : ''}</aside>` : x.p ? `<p>${esc(x.p)}</p>`
     : x.img ? `<figure><img loading="lazy" src="img/${x.img}" alt="${esc(x.alt)}" data-simg="img/${x.img}">${x.alt ? `<figcaption>${esc(x.alt)}</figcaption>` : ''}</figure>`
     : x.v360 ? `<figure class="v360"><iframe loading="lazy" src="${esc(x.v360)}" title="${esc(SU('v360'))}" allowfullscreen></iframe><figcaption>${esc(SU('v360'))}</figcaption></figure>`
     : x.iframe ? `<figure class="v360"><iframe loading="lazy" src="${esc(x.iframe)}" title="" allowfullscreen></iframe></figure>` : '').join('');
   const others = VS.trails.filter(x => x.id !== id && x.com === t.com && VS_STORIES[x.id]).slice(0, 3);
-  return `<section class="phero shero"><img src="img/${t.img}" alt=""><div><span class="kick">${esc(U('trails'))} · ${esc(t.com)}</span><h1>${esc(t.n)}</h1><p class="crumb"><a href="#sentieri">← ${esc(SU('back'))}</a></p><p style="margin-top:18px">${shareBtn(t, 'w')}</p></div></section>
+  return `<section class="phero shero"><img src="img/${t.img}" alt=""><div><span class="kick">${esc(U('trails'))} · ${esc(t.com)}</span><h1>${esc(t.n)}</h1><p class="crumb"><a href="#sentieri">← ${esc(SU('back'))}</a></p><p class="row" style="margin-top:18px">${shareBtn(t, 'w')}${goBtn(t, 'w')}</p></div></section>
   <section class="sinfo"><div class="wrap"><div class="row" style="justify-content:center">${wm(t)}<span class="tag">${esc(t.com)}</span>${dtag(t.d)}${t.est && !t.upd ? '<span class="tag">dati indicativi</span>' : ''}</div>
     ${t.upd ? '' : `<div class="tdstats"><div><b>${t.km} km</b><span>${esc(U('dist'))}</span></div><div><b>${t.gain} m</b><span>${esc(U('gain'))}</span></div><div><b>${t.h}</b><span>${esc(U('time'))}</span></div><div><b>${t.d}</b><span>${esc(U('diff'))}</span></div></div>`}
-    <p class="lead" style="text-align:center;max-width:760px;margin:0 auto">${esc(T(t.t))}</p></div></section>
+    <p class="lead" style="text-align:center;max-width:760px;margin:0 auto">${esc(T(t.t))}</p>${statusBox(t)}</div></section>
   <section class="story" id="story" style="--vis:${VISITED}">
     <div class="smap" id="smap" aria-label="${esc(SU('orig'))}"><div class="smapin" id="smapin"><p class="sload">${esc(SU('loading'))}</p></div>
       <div class="shud"><span id="sstage">${esc(SU('stage'))} 1 ${esc(SU('of'))} ${n}</span><div class="sbar"><i id="sbar"></i></div>
         <div class="sdots">${S.s.map((s, i) => `<button data-sgo="${i}" aria-label="${esc(SU('stage'))} ${i + 1}: ${esc(s.h)}"></button>`).join('')}</div></div>
       <div class="slegend"><span><i class="ls"></i>${esc(SU('start'))}</span><span><i class="lv"></i>${esc(U('trails'))}</span></div>
     </div>
-    <div class="stext">${SU('itOnly') ? `<p class="note">${esc(SU('itOnly'))}</p>` : ''}<p class="shint">↓ ${esc(SU('scroll'))}</p>
+    <div class="stext">${SU('itOnly') && !storyTr(id) ? `<p class="note">${esc(SU('itOnly'))}</p>` : ''}<p class="shint">↓ ${esc(SU('scroll'))}</p>
       ${S.s.map((s, i) => `<article class="ssec" data-si="${i}"><span class="snum">${esc(SU('stage'))} ${i + 1} / ${n}</span><h2>${esc(s.h || (i === n - 1 ? SU('overview') : ''))}</h2>${blocks(s.b)}</article>`).join('')}
-      <div class="ssec send"><div class="row">${S.pdf ? `<a class="btn sm" href="${esc(S.pdf)}" target="_blank" rel="noopener">${esc(SU('pdf'))}</a>` : ''}<button class="btn sm" disabled title="Da caricare nel backoffice">${esc(U('gpx'))}</button>${shareBtn(t)}<a class="btn sm f" href="#sentieri">← ${esc(SU('back'))}</a></div></div>
+      <div class="ssec send"><div class="row">${S.pdf ? `<a class="btn sm" href="${esc(S.pdf)}" target="_blank" rel="noopener">${esc(SU('pdf'))}</a>` : ''}${goBtn(t)}${'caches' in window ? `<button class="btn sm" data-off="${esc(id)}" ${LS.get('vs-off-' + id, 0) ? 'disabled' : ''}>${LS.get('vs-off-' + id, 0) ? '✓ ' + esc(N('saved')) : esc(N('save'))}</button>` : ''}<button class="btn sm" disabled title="Da caricare nel backoffice">${esc(U('gpx'))}</button>${shareBtn(t)}<a class="btn sm f" href="#sentieri">← ${esc(SU('back'))}</a></div></div>
     </div>
   </section>
   ${others.length ? `<section class="band paper"><div class="wrap">${intro(t.com, SU('other'), '')}<div class="tcards" style="margin-top:40px">${others.map(trailCard).join('')}</div></div></section>` : ''}` + footer();
@@ -410,7 +494,7 @@ async function initStory(id) {
 const SHR = { it: ['Condividi', 'Link copiato'], en: ['Share', 'Link copied'], de: ['Teilen', 'Link kopiert'], fur: ['Condivît', 'Link copiât'] };
 const shareBtn = (t, cls = '') => `<button class="btn sm ${cls}" data-share="${esc(t.id)}"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" style="vertical-align:-2px;margin-right:8px"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>${esc((SHR[L] || SHR.it)[0])}</button>`;
 async function shareTrail(id) {
-  const t = trail(id), url = location.origin + location.pathname + '#sentiero-' + id;
+  const t = trail(id), url = location.origin + location.pathname.replace(/[^/]*$/, '') + 'percorsi/' + id + '/';
   if (navigator.share) { try { await navigator.share({ title: t.n + ' · Visita Socchieve', text: T(t.t), url }); } catch (e) {} return; }
   try { await navigator.clipboard.writeText(url); } catch (e) { const i = document.createElement('input'); i.value = url; document.body.appendChild(i); i.select(); document.execCommand('copy'); i.remove(); }
   toast((SHR[L] || SHR.it)[1]);
@@ -483,13 +567,39 @@ function totem(id) {
 
 /* ---------- BACKOFFICE ---------- */
 let A = { tab: 'dash', edit: null, sel: new Set(), page: 0, per: 48, q: '', album: 'all', type: 'all', cur: null, confirm: null };
-V.admin = () => `<div class="adm"><aside><p class="ah small" style="opacity:.7;padding:0 12px">Backoffice · demo</p>${[['dash', 'Pannello'], ['nums', 'Numeri utili'], ['media', 'Foto e video'], ['events', 'Eventi'], ['totem', 'Totem'], ['lang', 'Lingue'], ['arch', 'Architettura']].map(t => `<button data-at="${t[0]}" aria-current="${A.tab === t[0]}">${t[1]}</button>`).join('')}<p class="ah small" style="opacity:.7;padding:12px;margin-top:20px">Utente: Ufficio turistico Socchieve<br>Ruolo: editor</p></aside><main id="amain"></main></div>`;
+/* ---------- privacy e accessibilità (bozze da validare con il Comune) ---------- */
+const legalPage = (kick, title, body) => `<section class="band" style="padding-top:120px"><div class="wrap narrow legal"><span class="kick">${esc(kick)}</span><h1 class="ttl" style="margin-bottom:22px">${esc(title)}</h1>${L !== 'it' ? '<p class="note">Text available in Italian only.</p>' : ''}<p class="note">Bozza preparata per la demo: il testo definitivo va validato dal Comune di Socchieve e dal suo Responsabile della protezione dei dati.</p>${body}</div></section>` + footer();
+V.privacy = () => legalPage('Informativa', N('privacy'), `
+<h3>Titolare del trattamento</h3><p>Comune di Socchieve, Provincia di Udine (Friuli Venezia Giulia). Contatti: <a href="tel:+39043380080">+39 0433 80080</a> · <a href="http://www.comune.socchieve.ud.it/">comune.socchieve.ud.it</a>. I dati di contatto del Responsabile della protezione dei dati (RPD/DPO) sono indicati sul sito istituzionale del Comune.</p>
+<h3>Cosa raccoglie questo sito</h3><p>Il sito non usa cookie di profilazione né strumenti di tracciamento pubblicitario e non chiede la registrazione.</p><ul>
+<li><b>Preferenze nel browser:</b> la lingua scelta e i percorsi salvati per l'uso offline restano nella memoria del vostro browser (localStorage e cache) e non vengono inviati a nessuno. Si cancellano dalle impostazioni del browser.</li>
+<li><b>Modulo "Scrivi al Comune":</b> nome, email e messaggio servono solo a rispondere alla richiesta. Base giuridica: esecuzione di un compito di interesse pubblico (art. 6.1.e GDPR). Conservazione: per il tempo necessario a gestire la richiesta.</li>
+<li><b>Registri tecnici del server:</b> il fornitore dell'hosting registra indirizzo IP e pagine richieste per sicurezza e funzionamento.</li></ul>
+<h3>Servizi di terze parti</h3><ul>
+<li><b>Meteo:</b> il browser chiede le previsioni a Open-Meteo (open-meteo.com), che riceve l'indirizzo IP del visitatore ma nessun dato personale aggiuntivo.</li>
+<li><b>Caratteri tipografici:</b> caricati da Google Fonts.</li>
+<li><b>Mappe e video:</b> Google Maps ("Portami alla partenza") e YouTube si aprono solo se cliccate i relativi pulsanti, con le informative di quei servizi.</li></ul>
+<h3>I vostri diritti</h3><p>Potete chiedere accesso, rettifica, cancellazione o limitazione dei dati e opporvi al trattamento (artt. 15–22 GDPR) scrivendo al Comune. Potete inoltre presentare reclamo al Garante per la protezione dei dati personali (garanteprivacy.it).</p>
+<p class="small muted">Ultimo aggiornamento: dicembre 2026.</p>`);
+V.accessibilita = () => legalPage('Dichiarazione', N('a11y'), `
+<p>Il Comune di Socchieve si impegna a rendere accessibile questo sito in conformità alla Legge 4/2004 e alle Linee guida AgID sull'accessibilità degli strumenti informatici (requisiti WCAG 2.1 livello AA).</p>
+<h3>Stato di conformità</h3><p><b>Parzialmente conforme</b>, per i contenuti non accessibili elencati sotto.</p>
+<h3>Cosa è già curato</h3><ul><li>Navigazione completa da tastiera, con focus visibile; il tasto Esc chiude finestre e foto ingrandite.</li><li>Testo alternativo sulle immagini dei percorsi; struttura a titoli; contrasto dei colori verificato; tema chiaro e scuro automatico.</li><li>Pagine che si adattano a telefono, tablet e computer e allo zoom del browser.</li></ul>
+<h3>Contenuti non accessibili</h3><ul><li>Le mappe illustrate dei percorsi sono immagini: il loro contenuto è descritto nel testo di ogni tappa, ma non tutti i dettagli della mappa hanno un'alternativa testuale.</li><li>Le schede PDF dei percorsi e la relazione del progetto Pani sono documenti grafici non accessibili; le informazioni principali sono riportate nelle pagine del sito.</li><li>Alcuni testi lunghi non sono ancora disponibili in tutte le lingue del sito.</li></ul>
+<h3>Segnalazioni e feedback</h3><p>Per segnalare un problema di accessibilità o chiedere un contenuto in formato accessibile: <a href="#info">modulo "Scrivi al Comune"</a> o telefono <a href="tel:+39043380080">+39 0433 80080</a>. In caso di risposta insoddisfacente o mancata risposta entro 30 giorni ci si può rivolgere al Difensore civico per il digitale presso AgID.</p>
+<h3>Redazione della dichiarazione</h3><p>Bozza redatta a dicembre 2026 con autovalutazione. La dichiarazione ufficiale va compilata e pubblicata dal Comune tramite il modulo AgID (form.agid.gov.it) entro il 23 settembre di ogni anno.</p>`);
+
+V.admin = () => `<div class="adm"><aside><p class="ah small" style="opacity:.7;padding:0 12px">Backoffice · demo</p>${[['dash', 'Pannello'], ['stato', 'Stato sentieri'], ['nums', 'Numeri utili'], ['media', 'Foto e video'], ['events', 'Eventi'], ['totem', 'Totem'], ['lang', 'Lingue'], ['arch', 'Architettura']].map(t => `<button data-at="${t[0]}" aria-current="${A.tab === t[0]}">${t[1]}</button>`).join('')}<p class="ah small" style="opacity:.7;padding:12px;margin-top:20px">Utente: Ufficio turistico Socchieve<br>Ruolo: editor</p></aside><main id="amain"></main></div>`;
 function drawAdmin() {
   $$('[data-at]').forEach(b => b.setAttribute('aria-current', b.dataset.at === A.tab));
   const m = $('#amain'); m.onclick = null; m.innerHTML = AD[A.tab]();
   if (AD[A.tab + 'After']) AD[A.tab + 'After']();
 }
 const AD = {};
+/* backoffice: stato dei sentieri */
+AD.stato = () => `<h2 style="margin-bottom:6px">Stato dei sentieri</h2><p class="small muted" style="margin-bottom:16px">Il semaforo compare nella scheda del percorso e nell'elenco. Salvando, la data dell'ultimo controllo diventa oggi.</p><div class="panel scroll"><table><thead><tr><th>Sentiero</th><th>Stato</th><th>Nota per i visitatori</th><th>Ultimo controllo</th><th></th></tr></thead><tbody>${VS.trails.map(t => { const s = tstatus[t.id] || {}; return `<tr><td><b>${esc(t.n)}</b><br><span class="small muted">${esc(t.com)}</span></td><td><select id="ss-${t.id}"><option value="">— non segnalato</option>${Object.keys(ST).map(k => `<option value="${k}" ${s.s === k ? 'selected' : ''}>${NX.it[ST[k][1]]}</option>`).join('')}</select></td><td><input id="sn-${t.id}" value="${esc(s.note || '')}" placeholder="es. frana dopo il ponte, deviazione segnata"></td><td class="nw">${s.d ? esc(s.d) : '—'}</td><td><button class="btn sm p" data-sst="${t.id}">Salva</button></td></tr>`; }).join('')}</tbody></table></div>`;
+AD.statoAfter = () => { $('#amain').onclick = e => { const b = e.target.closest('[data-sst]'); if (!b) return; const id = b.dataset.sst, s = $('#ss-' + id).value; if (s) tstatus[id] = { s, note: $('#sn-' + id).value.trim(), d: new Date().toISOString().slice(0, 10) }; else delete tstatus[id]; LS.set('vs-tstatus', tstatus); toast('Stato salvato'); drawAdmin(); }; };
+
 AD.dash = () => {
   const imgs = media.filter(x => x.type === 'img').length, vids = media.filter(x => x.type === 'video').length;
   return `<h2 style="margin-bottom:16px">Pannello</h2><div class="kpis"><div><b>${imgs}</b>foto</div><div><b>${vids}</b>video</div><div><b>${numbers.length}</b>numeri utili</div><div><b>${VS.trails.length}</b>sentieri · ${VS.trails.filter(t => t.upd).length} da completare</div><div><b>${totems.filter(t => t.st === 'online').length}/${totems.length}</b>totem online</div><div><b>${events.filter(e => new Date(e.d) >= TODAY).length}</b>eventi in arrivo</div></div>
@@ -628,7 +738,7 @@ let curView = 'home';
 function route() {
   let h = (location.hash || '#home').slice(1), scrollTo = null, trailId = null;
   if (h.startsWith('sentiero-')) { trailId = h.slice(9); h = 'sentieri'; }
-  if (trailId && window.VS_STORIES && VS_STORIES[trailId] && trail(trailId)) { curView = 'story'; drawNav('sentieri'); $('#layer').innerHTML = ''; document.body.style.overflow = ''; $('#app').innerHTML = storyPage(trailId); $('#app').dataset.ln = ''; window.scrollTo(0, 0); hdrState(); initStory(trailId); return; }
+  if (trailId && window.VS_STORIES && VS_STORIES[trailId] && trail(trailId)) { curView = 'story'; drawNav('sentieri'); $('#layer').innerHTML = ''; document.body.style.overflow = ''; const want = location.hash; loadStoryLang(() => { if (location.hash !== want) return; $('#app').innerHTML = storyPage(trailId); $('#app').dataset.ln = ''; window.scrollTo(0, 0); hdrState(); initStory(trailId); }); return; }
   if (h.startsWith('frazione-')) { scrollTo = h; h = 'territorio'; }
   if (h === 'mappa') { scrollTo = 'mappa'; h = 'home'; }
   if (h.startsWith('totem-')) { totem(h.slice(6)); return; }
@@ -641,7 +751,8 @@ function route() {
     if (h === 'sentieri') drawTrails();
     if (h === 'media') drawMedia();
     if (h === 'admin') drawAdmin();
-    if (h === 'home') slider();
+    if (h === 'home') { slider(); loadWx(); }
+    if (h === 'pani' && ['en', 'de'].includes(L)) loadStoryLang(() => { if (curView === 'pani') trPage('pani'); });
     if (!scrollTo && !trailId) window.scrollTo(0, 0);
   }
   if (!trailId) { $('#layer').innerHTML = ''; document.body.style.overflow = ''; }
@@ -653,6 +764,7 @@ window.addEventListener('hashchange', route);
 document.addEventListener('click', e => {
   const sb = e.target.closest('[data-strip]'); if (sb) { const st = $('#strip'); st.scrollBy({ left: +sb.dataset.strip * st.clientWidth * .8, behavior: 'smooth' }); return; }
   const lg = e.target.closest('[data-lang]'); if (lg) { setLang(lg.dataset.lang); return; }
+  const ofb = e.target.closest('[data-off]'); if (ofb) { saveOffline(ofb.dataset.off, ofb); return; }
   const shb = e.target.closest('[data-share]'); if (shb) { shareTrail(shb.dataset.share); return; }
   const sg = e.target.closest('[data-sgo]'); if (sg) { const a = document.querySelector(`#story .ssec[data-si="${sg.dataset.sgo}"]`); if (a) window.scrollTo({ top: a.getBoundingClientRect().top + scrollY - innerHeight * .3, behavior: 'smooth' }); return; }
   const si = e.target.closest('[data-simg]'); if (si) { modal(`<img src="${esc(si.dataset.simg)}" alt="" style="display:block;width:100%;height:auto">`); return; }
@@ -660,7 +772,7 @@ document.addEventListener('click', e => {
   const tp = e.target.closest('[data-trail]'); if (tp && !e.target.closest('.totem')) { location.hash = 'sentiero-' + tp.dataset.trail; return; }
   const vp = e.target.closest('[data-v]'); if (vp && !e.target.closest('.totem,.modal')) { location.hash = 'frazione-' + vp.dataset.v; return; }
   const tt = e.target.closest('svg [data-totem]'); if (tt && !e.target.closest('.totem')) { location.hash = 'totem-' + tt.dataset.totem; return; }
-  if (curView === 'sentieri') { const c = e.target.closest('[data-com]'), d = e.target.closest('[data-d]'); if (c) { tf.com = c.dataset.com; } if (d) { tf.d = d.dataset.d; } if (c || d) { $$('[data-com]').forEach(b => b.setAttribute('aria-pressed', b.dataset.com === tf.com)); $$('[data-d]').forEach(b => b.setAttribute('aria-pressed', b.dataset.d === tf.d)); drawTrails(); } }
+  if (curView === 'sentieri') { const c = e.target.closest('[data-com]'), d = e.target.closest('[data-d]'), hh = e.target.closest('[data-h]'); if (c) { tf.com = c.dataset.com; } if (d) { tf.d = d.dataset.d; } if (hh) { tf.h = hh.dataset.h; } if (c || d || hh) { $$('[data-h]').forEach(b => b.setAttribute('aria-pressed', b.dataset.h === tf.h)); $$('[data-com]').forEach(b => b.setAttribute('aria-pressed', b.dataset.com === tf.com)); $$('[data-d]').forEach(b => b.setAttribute('aria-pressed', b.dataset.d === tf.d)); drawTrails(); } }
   if (curView === 'ospitalita') { const s = e.target.closest('[data-sf]'); if (s) { sf = s.dataset.sf; route(); } }
   if (curView === 'media') { const t = e.target.closest('[data-mt]'), a = e.target.closest('[data-ma]'); if (t) mf.type = t.dataset.mt; if (a) mf.album = a.dataset.ma; if (t || a) { mf.n = 24; $$('[data-mt]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mt === mf.type)); $$('[data-ma]').forEach(b => b.setAttribute('aria-pressed', b.dataset.ma === mf.album)); drawMedia(); } if (e.target.id === 'more') { mf.n += 24; drawMedia(); } }
   if (curView === 'admin') { const at = e.target.closest('[data-at]'); if (at) { A.tab = at.dataset.at; A.edit = null; A.cur = null; A.confirm = null; drawAdmin(); } }
