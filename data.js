@@ -100,7 +100,7 @@ VS.numbers = [
 VS.numCats = { emergenza:{ it:'Emergenza', en:'Emergency', de:'Notfall', fur:'Emergjence' }, comune:{ it:'Comune', en:'Municipality', de:'Gemeinde', fur:'Comun' }, salute:{ it:'Salute', en:'Health', de:'Gesundheit', fur:'Salût' }, trasporti:{ it:'Trasporti', en:'Transport', de:'Verkehr', fur:'Traspuarts' }, turismo:{ it:'Turismo', en:'Tourism', de:'Tourismus', fur:'Turisim' } };
 
 VS.stay = [
-  { n:'Albergo diffuso Col Gentile', v:'Priuso', a:'Via Marconi 1/A', ph:'+39 0433 819934 · +39 340 812 2970', m:'info@albergodiffusosocchieve.it', w:'http://www.albergodiffusosocchieve.it/', k:['sleep','eat'] },
+  { n:'Albergo diffuso Col Gentile', v:'Priuso', a:'Via Marconi 1/A', ph:'+39 0433 819934 · +39 340 812 2970', m:'info@albergodiffusosocchieve.it', k:['sleep','eat'] },
   { n:'Albergo Ristorante Alla Rosa', v:'Socchieve', a:'Via Nazionale 10', ph:'+39 0433 096618', m:'adriana65.scifo@gmail.com', k:['sleep','eat'] },
   { n:'Rifugio casa montana Col Gentile', v:'Dilignidis', a:'Borgo della Pace 3', ph:'+39 340 532 1274 · +39 329 406 1340', m:'rifugio.colgentile@gmail.com', w:'http://rifugiocolgentile.wixsite.com/rifugio', k:['sleep','eat'] },
   { n:'Osteria di Nonta', v:'Nonta', a:'Via San Maurizio 1', ph:'+39 0433 80596', k:['eat'] },
