@@ -84,7 +84,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .burger{width:46px;height:46px;border:0;background:none;color:inherit;cursor:pointer;display:grid;place-content:center;gap:7px}
 .burger span{display:block;width:28px;height:1.5px;background:currentColor}
 .hright{display:flex;align-items:center;gap:10px}
-@media(max-width:1240px){.inav{display:none}.hright{margin-left:auto}}
+@media(max-width:1380px){.inav{display:none}.hright{margin-left:auto}}
 @media(max-width:480px){.logo i{display:none}.langs button{padding:6px 3px;font-size:12px}}
 [hidden]{display:none!important}
 .menu{position:fixed;inset:0;z-index:60;background:var(--deep);color:var(--onD);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -513,6 +513,16 @@ footer .bot{border-top:1px solid rgba(255,255,255,.12);margin-top:44px;padding-t
 .gocard{margin-top:28px;display:flex;flex-direction:column;gap:10px}.gocard>.tag{align-self:flex-start}.gocard img{width:100%;aspect-ratio:16/9;object-fit:cover}.gocard h3 small{font:300 16px "Jost",sans-serif;color:var(--mute)}
 .goh{font-size:clamp(28px,3.4vw,40px);margin:44px 0 14px;text-align:center}
 .golist{list-style:none;padding:0;margin:0;display:grid;gap:8px}.golist button,.golist .gon{width:100%;display:flex;justify-content:space-between;gap:14px;align-items:center;padding:14px 18px;background:var(--card);border:0;box-shadow:0 1px 0 var(--line);text-align:left;cursor:pointer}.golist .gon{flex-direction:column;align-items:flex-start;cursor:default;opacity:.8}.golist small{color:var(--mute);font-size:13px}.golist button span{color:var(--gold2);white-space:nowrap}
+.imore{position:relative}.imore>button{background:none;border:0;color:inherit;font:inherit;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:8px 12px;cursor:pointer;white-space:nowrap}.imore>button span{font-size:10px}
+.idrop{display:none;position:absolute;right:0;top:100%;min-width:230px;background:#fff;color:var(--ink);box-shadow:0 14px 40px rgba(0,0,0,.18);padding:8px 0;z-index:5}
+.imore:hover .idrop,.imore:focus-within .idrop,.imore.open .idrop{display:block}#inav.shut .idrop{display:none}
+.idrop a{display:block;padding:11px 20px;color:var(--ink)}.idrop a::after{display:none}.idrop a:hover,.idrop a[aria-current=page]{background:var(--paper);color:var(--gold2)}
+@media(min-width:1381px){.burger{display:none}.inav{gap:0}.inav a,.imore>button{padding:8px 8px;letter-spacing:.08em}}
+@media(min-width:1600px){.inav a,.imore>button{padding:8px 12px;letter-spacing:.12em}}
+footer .fproj{margin-top:44px;border-top:1px solid rgba(255,255,255,.12);padding-top:30px}.fpgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.fpgrid a{display:flex;flex-direction:column;gap:6px;color:#c9d3d2}.fpgrid a:hover b{text-decoration:underline}.fpgrid b{font:400 21px "Cormorant Garamond",Georgia,serif;color:#fff}.fpgrid span{font-size:14px;line-height:1.55}.fpgrid small{font-size:12px;opacity:.7;line-height:1.5}
+@media(max-width:820px){.fpgrid{grid-template-columns:minmax(0,1fr);gap:22px}}
+footer .bot>span:first-child{line-height:1.8}
 </style>
 
 <header class="hdr" id="hdr">
@@ -525,7 +535,7 @@ footer .bot{border-top:1px solid rgba(255,255,255,.12);margin-top:44px;padding-t
 <div id="app"></div>
 <div id="layer"></div>
 
-<script src="data.js?v=bb877374"></script>
-<script src="stories.js?v=bb877374"></script>
+<script src="data.js?v=aa1955b8"></script>
+<script src="stories.js?v=aa1955b8"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="app.js?v=bb877374"></script>
+<script src="app.js?v=aa1955b8"></script>
